@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Northstar</title><body style="max-width:540px;margin:100px auto;padding:40px;background:white;border-radius:18px;box-shadow:0 10px 50px #17263d14;zoom:1.35"><style>body{margin:0;padding:16px 18px;color:#182235;font:14px "Segoe UI",sans-serif;background:#f6f7fa}div{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:4px}button{border:1px solid #d4dae5;border-radius:6px;padding:7px;background:white;cursor:pointer;color:#1c2940}#pay,#add{background:#17263d;color:white}strong{letter-spacing:2px;font-size:12px}#notice{color:#394d86;font-weight:bold}#book{background:#bfa486;border-left:6px solid #594230;padding:12px 6px;font:10px Georgia;color:#493629;box-shadow:2px 2px 0 #ddd}</style>
+ <div><strong>✦ NORTHSTAR</strong><span id="count"></span></div>
+ <div><span id="book">FIELD</span><b>Field Notebook<br>₹250</b><button id="add">+ Add</button></div>
+ <div><button id="discount">SAVE10</button><button id="bad">Bad code</button><button id="clear">Clear</button></div>
+ <div><b>Total &nbsp; <span id="total"></span></b><button id="pay">Checkout →</button></div><span id="notice" role="status"></span><style>html{background:#edf1f7}</style><script>const d=document,money=n=>'₹'+n;const el=id=>d.getElementById(id)
+ let count=0,off=false
+ function update(msg=''){
+ el('notice').textContent=msg
+ el('count').textContent=count+' in cart'
+ el('total').textContent=money(count*250*(off?.9:1))
+ }
+ el('add').onclick=()=>{count++;update()}
+ el('clear').onclick=()=>{count=0;off=false;update()}
+ el('bad').onclick=()=>update('Invalid coupon')
+ el('discount').onclick=()=>{off=count>0;update(off?'10% off applied':'Your cart is empty')}
+ el('pay').onclick=()=>update(count?'Order placed · '+('__BUILD__'==='bug'?money(count*250):el('total').textContent):'Your cart is empty')
+ update()</script>

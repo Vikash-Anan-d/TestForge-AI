@@ -1,0 +1,18 @@
+TestForge AI 2.0 beta for Windows
+Extract the ZIP. Install Python 3.11 and Edge. Install Chrome to compare all three browsers.
+Start.cmd installs dependencies on first launch. Run SetupWindows.cmd to repair dependencies and install optional Firefox.
+Optional local AI: run SetupAI.cmd. Start the app with Start.cmd.
+Create a local account and use the default store or connect a trusted local app with disposable test data.
+Replay uses temporary in-memory frames for up to 16 recent jobs, accessible for 15 minutes. Final screenshots persist.
+Compare 3 browsers runs the same actions three times. The visual builder sees the first viewport of your page.
+Before sharing a GitHub bundle check all inputs. Read testforge/USAGE.txt inside the bundle.
+
+API tests supports GET and JSON POST on the active local app. Northstar uses an in-process fixture. GET batches use up to ten sequential samples. POST runs once. History retains paths and timings. Saved requests include bodies. Do not enter secrets.
+Assistant stores editable notes separately per project. Suggestions can be wrong. Inspect and draft uses the current local page, matches visible controls and offers simple checks when the AI draft is unavailable or unmatched. Review the workflow before running it.
+Updates are in-app, limited to this browser session. Browser job updates track the active project.
+
+Choose the viewport before starting a test. Phone and tablet simulate viewport size only. Record actions uses a temporary Edge session and executes each selected action immediately. Use synthetic data only. Diagnostics store request paths without queries, browser warnings and errors. Generate suites expands {{field}} in titles and step values from project JSON data.
+
+Use Stop test in the live viewer or Cancel in the execution log. Running tests stop between actions. Actions already taken and future schedules are unchanged. Cancelled jobs do not affect pass rates.
+
+Export a Team summary, then open Team portal and review the file before sharing. Team access requires a separate private key.

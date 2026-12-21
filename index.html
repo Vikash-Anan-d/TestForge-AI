@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TestForge AI • Test studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090c13;color:#edf1fc;font:14px/1.55 "Segoe UI",sans-serif;--muted:#98a5bc;--line:#273043;--green:#53dfbc;--blue:#a99aff}
+header,footer,.row,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{border-bottom:1px solid var(--line);padding:16px 5%;background:#0e121c}b{font-weight:600}header b{font-size:20px;letter-spacing:-.6px}i{color:var(--blue);font-style:normal}.spacer{flex:1}small,footer,p{color:var(--muted);font-size:13px}main{max-width:1220px;margin:auto;padding:34px 4%}h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-1px}h2{font-size:16px}section,details{border:1px solid var(--line);background:#111623;border-radius:15px;padding:21px;min-width:0}article{display:grid;grid-template-columns:1.12fr 1fr;gap:18px;margin:22px 0 18px}button,select,textarea{background:#1b2233;color:inherit;border:1px solid #343d54;padding:10px 14px;border-radius:9px;font:inherit}button,select,summary{cursor:pointer}button:hover{border-color:#a99aff}button:disabled{opacity:.45;cursor:default}textarea{width:100%;resize:vertical;margin:14px 0 6px;background:#0b101b;font-size:16px;padding:15px}nav{gap:6px}nav button{font-size:12px;padding:5px 10px;border-radius:24px;color:#ced5ed}.primary{background:#8463ff;color:white;font-weight:600;border:0;padding:12px 20px}#hint{margin:18px 0;min-height:40px}iframe{width:100%;height:246px;border:none;border-radius:10px;margin-top:14px;background:#f6f7fa;display:block}.pass{color:var(--green)}.fail{color:#ff8e88}.badge{background:#13312f;padding:5px 11px;border-radius:20px;font-size:12px;color:var(--green)}.label{font:600 11px monospace;letter-spacing:1.5px;color:var(--blue)}.case{padding:16px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:start}.case:last-child{padding-bottom:0}.num{color:var(--muted);font:13px monospace;padding-top:5px}#results{margin-top:18px}#bar{height:5px;border-radius:6px;background:#293146;margin-top:18px}details{margin:16px 0}summary{font-weight:600}details p,details div{margin-top:10px}footer{justify-content:space-between;padding:10px 0}#meta{margin-top:6px}
+@media(max-width:800px){article{grid-template-columns:1fr}main{padding:20px 3%}section{padding:15px}header small{display:none}}
+@media print{body,section,textarea{background:white;color:black}button,details,nav,iframe,article section:last-child,footer{display:none}article{display:block}section,.case{break-inside:avoid}p,small,.pass,.fail{color:#333}textarea{height:90px}}
+
+input,dialog{background:#101624;color:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit}dialog{width:min(440px,95%);padding:24px}dialog input{width:100%;margin:10px 0}dialog::backdrop{background:#000a}
+[hidden]{display:none!important}img{width:100%;border-radius:8px;margin-top:15px}body{background:radial-gradient(ellipse at 75% 0%,#191735,transparent 50%),#090c13;min-height:100vh}
+#history{max-height:345px;overflow:auto}#history button{width:100%;text-align:left;margin-top:9px;overflow-wrap:anywhere}#history small{display:block}#history b{float:right}
+#stats{display:flex;gap:10px;margin-top:22px}#stats div{flex:1;border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:#111623}#stats b{display:block;font-size:24px}
+article{grid-template-columns:1.65fr 1fr}#error{color:#ffa297;margin-top:10px}#steps{font:14px/1.6 Consolas,monospace}#title,.case{overflow-wrap:anywhere}#empty{padding:28px;text-align:center}select{max-width:100%}
+@media(max-width:800px){article{grid-template-columns:1fr}#stats div{padding:8px}#stats b{font-size:18px}}
+@media print{header,article,#stats,#error,#new{display:none}img{max-width:500px}}
+#gate{min-height:75vh;display:grid;place-items:center}#gate section{max-width:440px;padding:32px}#gate input{width:100%;margin:8px 0 18px}#gate p{margin:10px 0 20px}#gate button{flex:1}#gate h1{margin-top:8px}
+#chart{display:flex;height:60px;gap:5px;align-items:end;margin:14px 0}#chart span{flex:1;max-width:42px;border-radius:5px 5px 0 0;background:var(--green);min-height:4px}#chart .bad{background:#ff8e88}#diag:not(:empty){margin-top:16px;border-left:3px solid #ff8e88;padding:12px;background:#291e2b}#ai{margin:12px 0}#model{width:165px}
+@media print{#analytics,#risk{display:none}}
+#tabs{margin:0 0 28px;border-bottom:1px solid var(--line);display:flex;gap:24px}#tabs button{background:transparent;border:0;border-radius:0;padding:0 0 12px;font-weight:600;color:var(--muted)}#tabs [aria-pressed=true]{color:#cbbdff;border-bottom:3px solid #9a82ff}
+#cards{grid-template-columns:1fr 1fr}#cards section{background:linear-gradient(140deg,#201d39,#111623 40%)}#cards section+section{background:linear-gradient(140deg,#123335,#111623 40%)}
+.metric{display:grid;grid-template-columns:128px 1fr 44px;gap:12px;align-items:center;margin:19px 0;font-size:13px}.metric>div{height:8px;background:#2c3448;border-radius:8px}.metric>div>div{height:100%;border-radius:8px;background:var(--blue)}section+section .metric>div>div{background:var(--green)}
+table{width:100%;border-spacing:5px;text-align:center}caption{font-weight:600;text-align:left;margin:14px 0}th{font-size:12px;color:var(--muted)}td{font:600 21px monospace;background:#113232;padding:14px 4px;border-radius:7px}td.fail{background:#311f2c}#takeaway{padding:16px 20px;border-left:3px solid var(--blue);background:#181a2f;margin-top:18px}#issue{width:min(680px,96%)}a{color:#beaaff}#stats div{background:linear-gradient(125deg,#171e30,#111623)}#stats div:last-child{background:linear-gradient(125deg,#34265a,#19192f)}#stats b{font-variant-numeric:tabular-nums;font-size:28px}
+@media(max-width:820px){#cards{grid-template-columns:1fr}#stats{display:grid;grid-template-columns:1fr 1fr}}@media print{#tabs{display:none}#cards{display:block}}
+#automation{margin-bottom:18px}#library{margin:16px 0}#library .row{border-top:1px solid var(--line);padding:10px 0}#library label{overflow-wrap:anywhere;max-width:100%}#library button,#library select,#stream button{padding:5px 10px;font-size:12px}#live{padding:12px;background:#0b101b;margin-bottom:0}#stream{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-height:235px;overflow:auto}#stream>div{min-width:0;overflow-wrap:anywhere}#stream pre{font-size:12px;color:#b6bfd5;white-space:pre-wrap}#visual{margin-top:18px}#cards section:last-child{grid-column:1/-1}#cards section:last-child table{max-width:600px;margin:auto}
+@media(max-width:700px){#stream{grid-template-columns:1fr}}@media print{#automation{display:none}}
+#studio>div.row:first-child{padding:22px 24px;border-radius:18px;background:linear-gradient(110deg,#282453,#151d35 65%,#123335);border:1px solid #394063}
+#studio h1{font-size:28px}#stats div{border-top:2px solid #7864d4}#stats div:nth-child(2){border-color:#42c0a2}#stats div:nth-child(3){border-color:#f08888}
+#assistantBox{margin:18px 0;background:linear-gradient(125deg,#151d30,#15152b)}#askForm{margin:12px 0}#question{flex:1;min-width:130px}#answer:not(:empty),#advice:not(:empty){padding:14px;background:#0a1120;color:#b1f6e3;border-radius:10px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+#source{font:14px/1.65 Consolas,monospace;color:#b5e4fa}#analyze{display:block;margin-top:20px}#findings{color:#aebcd3;margin-top:14px;overflow-wrap:anywhere}.finding{background:#0c1220;padding:16px;margin:12px 0;border-radius:10px}.finding strong{color:#bcadff;font-size:17px}.finding small{display:block;margin-bottom:12px}.finding p{color:#d1def2;margin:10px 0}#order{color:#7deaca}#library i{font-size:12px}
+@media(max-width:620px){#tabs{gap:14px}#studio>div.row:first-child{padding:14px}#tabs button{font-size:13px}#suiteName{max-width:100%}}@media print{#assistantBox{display:none}}#tabs{flex-wrap:wrap}#repoPanel input{margin:14px 0;max-width:100%}#fileRows{overflow:auto;max-height:400px}#fileRows td{background:transparent;text-align:left;font:14px "Segoe UI";padding:9px;border-bottom:1px solid var(--line)}#fileRows th{text-align:left}#repoPanel pre,#scanStatus,#covInfo,#causeText{white-space:pre-wrap;overflow-wrap:anywhere;max-height:270px;overflow:auto;color:#b8d2f3;margin:14px 0}#health{display:flex;align-items:center;gap:18px;background:linear-gradient(110deg,#192239,#121827);padding:16px;margin-top:16px;border-radius:15px}.dial{border-radius:50%;background:conic-gradient(#54dcb3 var(--level),#34405c 0);display:grid;place-items:center;width:72px;height:72px;flex-shrink:0}.dial strong{background:#151d30;border-radius:50%;width:60px;height:60px;display:grid;place-items:center;font-size:22px}#cause{padding:10px 0}@media print{#health{display:none}}#overview section{margin:16px 0}#totals{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}#totals div{padding:19px;border:1px solid #38435c;border-radius:15px;background:linear-gradient(120deg,#1f2541,#111825);color:#bac6e6}#totals b{display:block;font-size:32px;color:white}#totals div:nth-child(3) b{color:#ff978e}.projectRow{display:grid;grid-template-columns:2fr 2fr 1.5fr 1fr;align-items:center;gap:14px;overflow-wrap:anywhere}.strip{display:flex;height:11px;margin-top:6px;gap:3px}.strip span{width:9px;border-radius:2px;background:#55dbbd}.strip .Failed{background:#ff978e}#copies .row,.projectRow{padding:14px 0;border-top:1px solid var(--line);margin-top:10px}#coach{margin:12px 0 0}#tabs{gap:18px}#opStatus{color:#a9dfe9}header{background:#0c101dee}body{background:radial-gradient(ellipse at top right,#212044,transparent 55%),#090d17}@media(max-width:750px){#totals,.projectRow{grid-template-columns:1fr 1fr}}#gate{display:grid;grid-template-columns:1fr 425px;gap:44px;max-width:1110px;padding:56px 4%;margin:auto}#gate section{width:100%;box-shadow:0 20px 70px #02030b55}#intro h1{font:650 clamp(38px,5vw,66px)/1.05 "Segoe UI";letter-spacing:-2px;margin:18px 0}#intro>p{max-width:430px;font-size:17px}#intro .demo{background:#101722;border:1px solid #353c56;border-radius:12px;padding:17px 20px;margin:24px 0;font:14px/2 Consolas,monospace}#intro em{color:#6ed9be;font-style:normal}#intro .demo span{float:right}#gate input{font-size:16px}#tabs{position:sticky;top:0;z-index:3;padding:15px 0 0;background:#0b0f1bef;backdrop-filter:blur(14px)}main{max-width:1360px}#studio article{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}#viewer{margin:16px 0;border-color:#6151a7;background:linear-gradient(140deg,#151b2b,#12142a)}.viewerGrid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:22px;margin:15px 0}.viewerGrid img{margin:0;border-radius:8px;display:block}#timeline{flex:1;width:70px;accent-color:#9876ff}#trace{max-height:285px;overflow:auto;margin:12px 0}#trace button{width:100%;text-align:left;margin:2px 0;overflow-wrap:anywhere;padding:8px}#trace button.active{background:#423575;border-color:#a48eff}#frameTitle,#locator{overflow-wrap:anywhere}#screen{margin-bottom:10px}#picker{width:min(1170px,96vw);max-height:92vh}#capture{position:relative;align-self:start}#pins button{position:absolute;background:#684aff22;border:2px solid #7356f4;padding:0;border-radius:3px}#pins button:hover,#pins button.active{background:#30ebae55;border-color:#10bb7d}#picker select,#picker input{width:100%;margin:6px 0 14px}#draftSteps{white-space:pre-wrap;max-height:150px;overflow:auto;overflow-wrap:anywhere}#pickerMessage{color:#ffbc8a}#exportCI{color:#c5baff}#ciNote{font-size:12px;margin-top:10px}#controls9{margin:12px 0}#controls9 button{font-size:13px}#replayLast{margin:6px 0}#history{max-height:430px}#intro small{letter-spacing:1px}
+@media(max-width:820px){#gate,.viewerGrid,#studio article{grid-template-columns:1fr}#gate{gap:18px;padding:24px 4%}#intro h1{font-size:35px}#intro .demo,#intro>p{display:none}#gate section{justify-self:center}#tabs{position:static}#picker{padding:14px}}
+@media print{#viewer,#replayLast{display:none!important}}#filters{margin-top:14px;gap:6px}#searchRuns{flex:1;min-width:110px}#matrixBox{margin:18px 0}#matrixRows{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;gap:12px}#matrixRows>div{padding:15px;background:#0d1120;border-radius:10px;overflow-wrap:anywhere}#matrixRows p{margin:8px 0}@media(max-width:700px){#matrixRows{grid-template-columns:1fr}}@media print{#matrixBox{display:none}}body{background:radial-gradient(ellipse at 26% 0%,#1c2340 0,transparent 45%),#090c15}header{padding:15px 4%;background:#0c101b;border-bottom:1px solid #232c40}#tabs{background:#101624;border:1px solid #273148;padding:6px;gap:4px;border-radius:14px;top:6px;box-shadow:0 10px 32px #0003}#tabs button{border:0;padding:10px 16px;border-radius:9px;color:#b5c2d7}#tabs button[aria-pressed=true]{background:#35305a;color:#e3dbff}button.primary{background:linear-gradient(120deg,#7051eb,#835dff);box-shadow:0 4px 16px #5c47b51f}#tools10 section{background:linear-gradient(125deg,#151c2d,#111624);overflow:hidden}#tools10 label{display:block;color:#aebad1;font-size:13px}#tools10 input{width:100%;margin-top:6px}#tools10 h2{margin-bottom:10px}.form10{margin:16px 0}#tools10 .form10 input{flex:1;min-width:110px;margin:0}.inputs10,#numbers10{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.inputs10 input{min-width:0}#numbers10 b{display:block;color:#b9b0ff;font-size:20px}#bars10{display:flex;align-items:end;gap:6px;height:68px}#bars10:empty{display:none}#bars10 div{border-radius:5px;flex:1;min-height:4px;max-width:62px}#output10,#advice10{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;background:#090f1c;color:#a1ecd4;padding:14px;border-radius:10px}#output10:empty,#advice10:empty{display:none}.record10{border-top:1px solid #2c354c;padding:14px 0;overflow-wrap:anywhere}#history10{max-height:350px;overflow:auto}.record10 button{margin-top:7px}#flow10{width:min(1050px,96vw);max-height:90vh}#rows10{margin:15px 0}.edit10{display:grid;grid-template-columns:40px 110px 2fr 1.4fr 1.4fr auto;gap:8px;align-items:center;margin:6px 0;padding:8px;background:#191f31;border-radius:9px}.edit10 input,.edit10 select{margin:0;min-width:0;width:100%}.edit10 button{padding:7px}.edit10 strong{cursor:grab;color:#bfaaff}.edit10.over{outline:2px solid #9b86ff}#toasts{position:fixed;right:16px;bottom:12px;z-index:12;max-width:min(350px,90vw);pointer-events:none}#toasts div{background:#212c44;border:1px solid #435473;box-shadow:0 6px 22px #0005;border-radius:10px;padding:14px;margin-top:8px;overflow-wrap:anywhere}#bellPanel{max-height:75vh;overflow:auto}#bellPanel p{padding:10px 0;border-top:1px solid #29304b}#saved10{color:#62d7bb;margin-left:10px}#tools10 article{grid-template-columns:1fr 1fr}#origin10{overflow-wrap:anywhere}#templates{max-width:200px}
+@media(max-width:850px){#tools10 article{grid-template-columns:1fr}.edit10{grid-template-columns:38px 1fr 1fr}.edit10 input{grid-column:span 2}#tabs button{padding:8px 10px;font-size:12px}#tabs{position:static}#numbers10 b{font-size:16px}}@media print{#toasts{display:none}}#example11{width:min(640px,96vw)}#record11{width:min(1100px,96vw)}#record11 select,#title11{width:100%}#recPage{position:relative;align-self:start;max-height:65vh;overflow:auto}#recImage{width:100%;margin:0;display:block}#recTargets{position:absolute;inset:0;pointer-events:none}#recTargets button{position:absolute;background:#7966ff22;border:2px solid #7153ff;border-radius:3px;padding:0;pointer-events:auto}#recTargets button:hover{background:#42e6a666;border-color:#02af79}#variant11,#recList,#events11{max-height:250px;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap;color:#b7c7ef}#nodes11{display:flex;align-items:center;gap:30px;overflow:auto;padding:20px;margin:10px 0;background:radial-gradient(#324059 1px,transparent 1px) 0 0/14px 14px #0b101b;border-radius:10px}#nodes11 button{flex:none;max-width:230px;overflow-wrap:anywhere;position:relative;border-color:#8f77ff;cursor:grab}#nodes11 button+button:before{content:'→';position:absolute;left:-24px;color:#63dcbf}#debug11{margin:10px 0}#recMessage{margin:10px 0}#compare12{width:min(960px,96vw);max-height:90dvh;overflow-wrap:anywhere;color:#eef2ff}
+.pair12{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+.pair12 select,.pair12 img{display:block;width:100%;min-width:0;margin-top:6px}
+.pair12 img{border-radius:6px}
+.pair12>div{background:#171f30;border-radius:8px;padding:12px}
+#diff12 article{display:block;border-top:1px solid var(--line);padding-top:10px;margin:0}
+#changes12[aria-pressed=true]{border-color:var(--green);color:var(--green)}
+#compare12.hideSame12 .same12{display:none}
+@media(max-width:600px){#compare12{padding:12px}.pair12{gap:6px}.pair12>div{padding:7px;font-size:12px}}
+#stop13,[data-stop]{color:#ffb5ab;border-color:#9c5152}</style><header><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#835fff"/><path d="M7 10H27M17 10V25M21 20L24 23L30 15" stroke="white" stroke-width="3" fill="none"/></svg><b>TestForge <i>AI</i></b><small> / &nbsp; Workspace</small><span class="spacer"></span><span class="badge">● &nbsp; Local workspace</span><small id="who"></small><button id="bell10" hidden>Updates</button><button id="logout" hidden>Sign out</button></header>
+
+<div id="toasts" role="status"></div><dialog id="bellPanel"><div class="row"><h2>Session updates</h2><button id="dismiss10">Close</button></div><div id="alerts10"></div></dialog><div id="gate"><div id="intro"><small>TESTFORGE AI &nbsp; / &nbsp; 1.1</small><h1>See where your<br>test <em>breaks.</em></h1><p>Build a browser test from your page, watch it run and replay the first failure.</p><div class="demo"><small>EXAMPLE &nbsp; / &nbsp; CHECKOUT</small><br>01 &nbsp; Add two items <span class="pass">Passed</span><br>02 &nbsp; Apply SAVE10 <span class="pass">Passed</span><br>03 &nbsp; Check final charge <span class="fail">₹500 ≠ ₹450</span></div></div><section><div class="label">TESTFORGE / LOCAL</div><h1>Open your workspace</h1><p>Sign in or create an account to save browser tests, screenshots and results on this computer.</p>
+<form id="auth"><label>Username<input id="user" autocomplete="username" required pattern="[A-Za-z0-9_.\-]{3,32}" title="3–32 letters, digits, dots, underscores or hyphens"></label>
+<label>Password<input id="pass" type="password" autocomplete="current-password" minlength="10" maxlength="128" required placeholder="At least 10 characters"></label>
+<div class="row"><button class="primary" id="login">Sign in</button><button id="register">Create account</button></div><p role="alert" id="authError" class="fail"></p></form></section></div>
+<main hidden>
+<div id="tabs"><button id="overviewTab" aria-pressed="false">Overview</button><button id="studioTab" aria-pressed="true">Test studio</button><button id="apiTab" aria-pressed="false">API tests</button><button id="agentTab" aria-pressed="false">Assistant</button><button id="labTab" aria-pressed="false">Model lab</button><button id="reviewTab" aria-pressed="false">Code review</button><button id="repoTab" aria-pressed="false">Repository</button></div><div id="tools10" hidden>
+<div class="row"><div><div class="label">TESTFORGE / 1.1</div><h1 id="toolTitle">API workspace</h1></div><span class="spacer"></span><select aria-label="Active project" id="p10"></select></div>
+<p id="error10" class="fail" role="alert"></p>
+<div id="api10">
+<article><section><div class="row"><h2>Request</h2><span class="spacer"></span><select aria-label="Saved requests" id="templates"></select></div>
+<p id="origin10"></p>
+<div class="row form10"><select aria-label="Method" id="method10"><option>GET</option><option>POST</option></select><input id="path10" aria-label="Request path" value="/products"><button class="primary" id="send10">Send</button></div>
+<textarea id="body10" aria-label="JSON body" rows="4" hidden>{"quantity":2,"code":"SAVE10"}</textarea>
+<div class="inputs10"><label>Expected status<input type="number" id="status10" value="200"></label><label>Max time (ms)<input type="number" id="limit10" value="1500"></label><label>Samples<input id="repeat10" type="number" min="1" max="10" value="3"></label></div>
+<label>Response contains<input id="contains10" placeholder="Optional exact text"></label>
+<div class="row form10"><input id="name10" aria-label="Request name" placeholder="Name this check"><button id="save10">Save check</button></div>
+<p>Only test apps you control. Saved checks include JSON bodies. Use synthetic data. POST runs once.</p></section>
+<section><h2>Response</h2><div id="numbers10"></div><div id="bars10"></div><p id="summary10" aria-live="polite">Send a request to see status, latency and check results.</p><pre id="output10"></pre></section></article>
+<section><h2>Performance history</h2><p>Last 30 checks · Median and nearest-rank p95 per batch. Small samples give rough estimates.</p><div id="history10"></div></section>
+</div>
+<div id="agent10" hidden><article><section><h2>Next test recommendations</h2><p>Based on up to 50 recent browser runs. Load a test to review it before execution.</p><div id="tips10"></div></section>
+<section><h2>Project memory</h2><p>Save expectations or test constraints for this project. Local Qwen receives these notes when you ask for a suggestion. Keep credentials out.</p><textarea rows="4" id="memory10" maxlength="750" placeholder="For example, SAVE10 should reduce the final charge by 10%."></textarea><button id="remember10">Save memory</button><span id="saved10" role="status"></span>
+<h2 style="margin-top:22px">Ask the local assistant</h2><textarea id="prompt10" rows="2">What should I test next?</textarea><button id="advise10" class="primary">Suggest a test</button><pre id="advice10"></pre><div id="agentBuilder" hidden><h2>Draft from live controls</h2><p>Describe a browser task above. TestForge opens this local page and matches Qwen’s selectors against visible controls. Review every action before running.</p><button id="build10">Inspect and draft</button><pre id="proposal10" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre><button class="primary" id="use10" hidden>Review in editor</button></div></section></article></div></div>
+<dialog id="example11"><div class="row"><h2>Data-driven suites</h2><span class="spacer"></span><button id="exit11">Close</button></div><p>Use {{field}} in the title or step values. One named test is created per row. Use synthetic values. Preview saves these examples to the selected project.</p><input id="title11" aria-label="Suite template"><textarea id="variantSteps" rows="4" aria-label="Template actions"></textarea><textarea id="values11" rows="6" aria-label="JSON test data"></textarea><div class="row"><button id="preview11">Save data and preview</button><button id="save11" class="primary">Create suites</button></div><pre id="variant11"></pre></dialog>
+<dialog id="record11"><div class="row"><h2>Record in Edge</h2><span class="spacer"></span><button id="recCancel">Close</button></div><p>Choose an action, then select a highlighted page element. Add a text or visibility check to finish. The session expires after two idle minutes.</p><div class="viewerGrid"><div id="recPage"><img id="recImage" alt="Local page"><div id="recTargets"></div></div><div><select id="recordMode" aria-label="Recorder action"><option value="click">Click</option><option value="fill">Enter text</option><option value="text">Check displayed text</option><option value="visible">Check visibility</option></select><input id="recValue" placeholder="Synthetic text to enter"><div class="row"><button id="recReload">Refresh view</button><button class="primary" id="recLoad">Review steps</button></div><p id="recMessage" role="status"></p><pre id="recList"></pre></div></div></dialog><dialog id="flow10"><div class="row"><h2>Workflow editor</h2><span class="spacer"></span><button id="close10">Cancel</button></div><p>Drag a row or use the arrows. Changes stay in this draft until you apply them.</p><div id="nodes11"></div><div id="rows10"></div><div class="row"><button id="add10">＋ Add step</button><span class="spacer"></span><button class="primary" id="apply10">Apply and preview</button></div><p id="wfError" class="fail"></p></dialog><div id="overview" hidden><div class="row"><div><div class="label">WORKSPACE / LOCAL</div><h1>Quality overview</h1><p>Latest 50 completed runs per project</p></div><span class="spacer"></span><button id="reloadOverview">Refresh</button><button class="primary" id="connectApp">Connect local app</button></div>
+<div id="totals"></div><section><h2>Project results</h2><p>Each strip shows up to 20 runs, oldest first. Green indicates a pass and coral a failure.</p><div id="portfolio"></div></section>
+<section><div class="row"><h2>Workspace backups</h2><span class="spacer"></span><button id="backup">Create snapshot</button></div><p>Local snapshots include screenshots and inputs. Keep downloads private. Restore replaces your workspace, creates a recovery copy and pauses schedules.</p><div id="copies"></div></section><p role="status" id="opStatus"></p></div><div id="repoPanel" hidden><div class="label">PYTHON / LOCAL WORKSPACE</div><h1>Repository analysis</h1><p>Choose a trusted Python folder. TestForge reads .py files locally without importing them. No source is saved by the scanner.</p>
+<article><section><h2>Source files</h2><input id="folder" type="file" webkitdirectory multiple><div class="row"><button id="scan" class="primary">Analyze folder</button><button id="sampleRepo">Try sample</button></div><p id="scanStatus" role="status"></p></section>
+<section><h2>Measured coverage</h2><p>Import coverage.json from Coverage.py for the same checkout. This report is independent of the source scan.</p><input id="cov" type="file" accept=".json"><div id="covInfo" role="status"></div></section></article>
+<section id="repoResults" hidden><div class="row"><h2>File overview</h2><span class="spacer"></span><button id="exportTests">↓ Unit tests</button></div>
+<p>Sorted by decision points. Tests preserve current behavior for simple integer functions. Review the imports and expected results before running on trusted code.</p><div id="fileRows"></div><details><summary>Generated unittest source</summary><pre id="script"></pre></details></section>
+<details><summary>Measure line and branch coverage</summary><p>From your trusted project root, with Coverage.py installed, save reviewed tests as test_generated.py and run</p><pre>python -m coverage run --branch --source=. -m unittest discover
+python -m coverage json -o coverage.json</pre><p>The scan accepts up to 150 files, 200,000 characters per file and 2.5 million total. Choose a smaller subfolder for larger repositories.</p></details></div><div id="reviewPanel" hidden>
+<div class="label">LOCAL REVIEW / PYTHON</div><h1>Code review</h1>
+<p>Find decision points and boundary cases. Your code stays in this session and is never executed.</p>
+<article><section><h2>Python source</h2><textarea rows="14" spellcheck="false" aria-label="Python source" maxlength="12000" id="source">def checkout(total, items):
+    if total >= 500:
+        total *= 0.9
+    return total / items</textarea>
+<label><input type="checkbox" id="aiAdvice"> Include local Qwen suggestions</label>
+<button id="analyze" class="primary">Review functions</button></section>
+<section><h2>Suggested tests</h2><div role="status" id="findings">Review the sample or paste a Python function.</div><p id="advice"></p></section></article></div>
+<div id="lab" hidden><div class="row"><div><div class="label">KC1 / SOFTWARE METRICS</div><h1>Defect prediction</h1><p id="sample">Loading evaluation…</p></div><span class="spacer"></span><button id="metrics">↓ Metrics JSON</button></div><div id="takeaway"></div><article id="cards"></article>
+<section><h2>How to read the results</h2><p>Each module was scored once on held-out data. Five folds keep identical metric profiles together. All three models use 21 features and a 0.5 threshold. Recall measures the share of actual defects detected. Precision measures the share of flagged modules that were defective.</p><br><p>This comparison uses <a href="https://www.openml.org/d/1067" target="_blank" rel="noopener noreferrer">OpenML KC1</a>. Project run predictions use your own test history separately.</p></section></div>
+<div id="studio">
+<div class="row"><div><div class="label">BROWSER AUTOMATION</div><h1>Test studio</h1></div><span class="spacer"></span><select aria-label="Project" id="projects"></select><button id="pdf">↓ Quality PDF</button><button id="new">＋ New project</button></div>
+<div id="stats"></div><div id="health"></div>
+<article><section><div class="row"><h2 id="heading">Describe a shopping flow</h2><span class="spacer"></span><select aria-label="Build" id="build"><option value="bug">v1.0 · Checkout bug</option><option value="fixed">v1.1 · Fixed</option></select></div>
+<textarea id="req" aria-label="Test description" maxlength="500" rows="2">Add 2 notebooks, apply SAVE10 and checkout</textarea>
+<nav><button data-q="Add 3 notebooks and verify the cart total">Cart total</button><button data-q="Apply an invalid coupon">Invalid coupon</button><button data-q="Remove all items from the cart">Remove items</button><button data-q="Try checkout with an empty cart">Empty cart</button><button data-q="Add 2 notebooks, apply SAVE10 and checkout">Full flow</button></nav>
+<div id="custom" hidden><button class="primary" id="start11">Record actions</button> <button id="editor10">Edit workflow</button> <button class="primary" id="inspect9">Pick elements from page</button><p id="url"></p><details><summary>First live test</summary><p>1. Start your local app and confirm its heading selector. 2. Load the simple visibility check and edit the selector as needed. 3. Preview the steps, choose a browser and run. Use a disposable test instance.</p><button id="starter">Load heading check</button></details><div id="ai" class="row"><button id="generate">Draft with Qwen</button><input id="model" value="qwen2.5:1.5b" aria-label="Ollama model"><button id="draft">Draft with Ollama</button></div><p>Include selectors in your description. Qwen works offline. Ollama requires a local server. Review the draft before running.</p><textarea id="steps" aria-label="Test steps" rows="5">visible | h1</textarea>
+<p>One step per line. Use CSS selectors. An optional fourth field gives a backup selector.</p><pre>fill | #search | notebook
+click | button.search | | #find
+visible | .results
+text | h1 | Search results</pre><p>Use test data only. Inputs and screenshots are saved locally.</p></div>
+<p id="risk"></p><p id="hint" role="status"></p><div class="row"><select id="viewport" aria-label="Viewport"><option value="desktop">Desktop · 1060</option><option value="tablet">Tablet · 768</option><option value="phone">Phone · 390</option></select><select id="browser" aria-label="Browser"><option value="msedge">Edge</option><option value="chrome">Chrome</option><option value="firefox">Firefox</option></select><button id="plan">Preview steps</button><button id="run" class="primary">▶ &nbsp; Run test</button></div><div id="controls9"><button id="datasets11">Generate suites</button> <button id="compareBrowsers">Compare 3 browsers</button> <button id="exportCI">↓ GitHub Actions bundle</button><p id="ciNote">Includes literal test values. Use synthetic data. Custom apps require a static test build or server setup.</p></div><p id="error" role="alert"></p></section>
+<section><div class="row"><h2>Recent runs</h2><span class="spacer"></span><button id="open12" hidden>Compare runs</button><small>Last 50 · UTC</small></div><div class="row" id="filters"><input id="searchRuns" type="search" placeholder="Find a test or browser" aria-label="Search runs"><select id="statusFilter" aria-label="Filter results"><option value="">All results</option><option>Failed</option><option>Passed</option></select></div><p id="matchCount"></p><div id="history"></div></section></article>
+<section id="matrixBox" hidden><div class="label">CROSS-BROWSER COMPARISON</div><h2>Same test, three browsers</h2><div id="matrixRows"></div></section><section id="viewer" hidden>
+<div class="row"><span class="label" id="mode">BROWSER REPLAY</span><span class="spacer"></span><button id="stop13" hidden>Stop test</button><button id="hideReplay">Close</button></div>
+<div class="viewerGrid"><div><img id="screen" alt="Step screenshot" hidden><p id="emptyFrame">Waiting for the first frame…</p>
+<div class="row"><button id="previous" aria-label="Previous step">‹</button><input id="timeline" type="range" min="0" max="0" value="0" aria-label="Replay timeline"><button id="next" aria-label="Next step">›</button><button id="play">Play</button></div></div>
+<div><h2 id="frameTitle">Starting browser</h2><div id="trace"></div><p>Frames are temporary. Final screenshots stay in run history.</p></div></div></section><section id="assistantBox"><div class="label">PROJECT ASSISTANT / LAST 50 RUNS</div>
+<form class="row" id="askForm"><input id="question" aria-label="Question" required maxlength="300" placeholder="Why did the latest test fail?"><button class="primary">Ask</button></form>
+<nav><button data-ask="What is the pass rate?">Pass rate</button><button data-ask="Why did the latest test fail?">Latest failure</button><button data-ask="Compare browsers">Browsers</button><button data-ask="Which suite should run first?">Priority</button><button data-ask="What visual changes occurred?">Visual changes</button></nav><button id="coach">Suggest next test with Qwen</button><p role="status" id="answer"></p></section><section id="automation">
+<div class="row"><h2>Test suites</h2><span class="spacer"></span><input id="suiteName" maxlength="70" placeholder="Suite name" aria-label="Suite name"><button id="keep">Save current test</button></div>
+<p>Save the current plan and build. Select up to 20 suites to run with two browser workers. Higher scores run first, based on recent failures.</p>
+<p id="order"></p><div id="library"></div>
+<div class="row"><button id="recommended">Select top 3</button><button class="primary" id="batch">Run selected</button><small>Schedules run while the server is open, even after sign-out.</small></div>
+<details id="live" open><summary id="jobTitle">Execution log</summary><small>Stop takes effect between actions. Completed actions and future schedules are unchanged.</small><div id="stream"></div></details>
+</section><section><div class="row"><h2 id="title">Test plan</h2><span class="spacer"></span><button id="bug" hidden>Bug report</button><button id="teamExport" hidden>Team summary</button><a href="https://testforge-team-staging.up.railway.app" target="_blank" rel="noopener noreferrer" style="color:var(--green)">Team portal ↗</a><button id="save" disabled>↓ JSON</button><button id="print" disabled>Print / PDF</button></div><button id="replayLast" hidden>Replay steps</button><p id="meta"></p><p id="diag"></p><div id="cause" hidden><p id="causeText"></p><button id="hypothesis">Investigate with Qwen</button></div><details id="debug11" hidden><summary>Network and console · <span id="viewLabel"></span></summary><pre id="events11"></pre></details><div id="results"></div><img id="shot" alt="Browser at the end of the run" hidden><div id="visual" hidden><div class="row"><h2>Visual comparison</h2><button id="pin">Use as baseline</button></div><p id="difference"></p><img id="overlay" alt="Changed pixels highlighted in pink" hidden></div></section>
+<section id="analytics" style="margin-top:18px"><h2>Execution trends</h2><p>Last 20 runs · duration in milliseconds · green passed, coral failed</p><div id="chart"></div><p id="causes"></p></section></div><footer>TestForge AI &nbsp; / &nbsp; 2.0 beta <span>Local SQLite · Playwright · XGBoost</span></footer></main>
+<dialog id="compare12" aria-labelledby="compareTitle12">
+<div class="row"><h2 id="compareTitle12">Compare runs</h2><span class="spacer"></span><button id="close12">Close</button></div>
+<div class="pair12"><label>Reference<select id="left12"></select></label><label>Candidate<select id="right12"></select></label></div>
+<div class="row"><button id="swap12">Swap runs</button><button id="changes12" aria-pressed="false">Changes only</button></div>
+<p id="summary12" role="status"></p><div id="diff12"></div></dialog>
+<dialog id="dialog"><form id="form"><h2>Add your local app</h2><p>Use an app you control. Run it on localhost first. Use a test database because clicks can change data.</p><input id="name" required maxlength="60" placeholder="Project name" aria-label="Project name"><input id="address" required placeholder="http://localhost:3000/" aria-label="Application URL"><p id="problem" class="fail"></p><div class="row"><button type="button" id="cancel">Cancel</button><button class="primary">Create project</button></div></form></dialog>
+<dialog id="picker"><div class="row"><h2>Build a test from the page</h2><span class="spacer"></span><button id="closePicker">Close</button></div>
+<p>Choose a highlighted element on the initial page. Adding a step only changes your draft.</p>
+<div class="viewerGrid"><div id="capture"><img id="previewPage" alt="Initial page"><div id="pins"></div></div>
+<div><label>Page element<select id="element"></select></label><p id="locator"></p>
+<label>Action<select id="action"><option value="visible">Check visibility</option><option value="text">Check exact text</option><option value="click">Click</option><option value="fill">Enter text</option></select></label>
+<input aria-label="Step value" id="entry" placeholder="Expected or input text">
+<button id="append" class="primary">Add step</button>
+<pre id="draftSteps"></pre><div class="row"><button id="undo">Undo</button><button id="apply">Use these steps</button></div><p id="pickerMessage"></p></div></div></dialog><dialog id="issue"><div class="row"><h2>Review bug report</h2><span class="spacer"></span><button id="closeIssue">Close</button></div><p>Remove private information before sharing. Fill values and screenshots are omitted from the step list.</p><textarea id="bodyText" rows="11" aria-label="Bug report"></textarea><div class="row"><button id="markdown">↓ Markdown</button><button id="copy" class="primary">Copy text</button></div><input id="repo" placeholder="owner/repository" aria-label="GitHub repository"><a hidden id="link" target="_blank" rel="noopener noreferrer">Open GitHub issue form ↗</a><p>Paste the reviewed report into the form. Nothing is posted automatically.</p></dialog>
+<script>
+const $=id=>document.getElementById(id)
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const project=()=>Number($('projects').value)
+let projects=[],report=null
+async function api(url,data){
+ const headers={'Content-Type':'application/json','X-Forge':'1','Authorization':'Bearer '+(sessionStorage.token||'')}
+ const r=await fetch('/'+url,{method:data?'POST':'GET',headers,body:data?JSON.stringify(data):undefined})
+ if(r.status===401&&url!=='login'){sessionStorage.removeItem('token');location.reload();throw Error('Session expired')}
+ const out=await r.json()
+ if(!r.ok)throw Error(Array.isArray(out.detail)?out.detail[0].msg:out.detail)
+ return out
+}
+function payload(){
+ const steps=project()===1?[]:$('steps').value.split('\n').filter(s=>s.trim()).map(s=>{
+ const [action,selector,...rest]=s.split('|').map(x=>x.trim())
+ if(rest.length>2)throw Error("Use up to four fields per step.")
+ return {action,selector,value:rest[0]||"",fallback:rest[1]||""}
+ })
+ return {project:project(),viewport:$('viewport').value,browser:$('browser').value,title:$('req').value.trim(),build:$('build').value,steps}
+}
+function render(r){
+ log11(r)
+ $('replayLast').hidden=!r?.job
+ if(!r||r.job!==job9)clear9()
+ if(!r)$('risk').textContent=''
+ report=r?.id?r:null
+ $("teamExport").hidden=!report
+ $('save').disabled=$('print').disabled=!report
+ $('bug').hidden=r?.status!=='Failed'
+ $('cause').hidden=$('bug').hidden
+ if(!$('cause').hidden)investigate(false)
+ $('diag').textContent=r?.diagnosis?'ML estimate · '+r.category+' — '+r.diagnosis:''
+ showVisual(r).catch(e=>$('difference').textContent=e.message)
+ $('shot').hidden=!report
+ if(report)$('shot').src='data:image/jpeg;base64,'+r.image
+ $('title').textContent=report?'#'+r.id+' · '+r.status+' · '+r.title:'Test plan'
+ $('meta').textContent=report?r.created+' UTC · '+r.browser+' · '+r.build+' · '+r.duration+' ms':r?r.steps.length+' steps':'Preview the steps before running.'
+ $('results').innerHTML=(r?.steps||[]).map((s,i)=>`<div class="case"><span class="num">${i+1}</span><div><b>${esc(s.action)} &nbsp; <i>${esc(s.selector)}</i> ${s.recovered?"→ recovered via "+esc(s.recovered):s.fallback?" · backup "+esc(s.fallback):""}</b><p>${s.action==='text'?'Expected &nbsp; ':''}${esc(s.value)}${s.actual||s.status==='Failed'?' &nbsp; / &nbsp; Observed &nbsp; '+esc(s.actual):''}</p></div><b class="${s.status==='Failed'?'fail':'pass'}">${s.status||'Ready'}</b></div>`).join('')
+}
+async function refresh(){
+ const info=await api('insights/'+project())
+ $('chart').innerHTML=info.durations.map((v,i)=>'<span title="'+info.trend[i]+' · '+v+' ms" class="'+(info.trend[i]==='Failed'?'bad':'')+'" style="height:'+100*v/Math.max(1,...info.durations)+'%"></span>').join('')||'<small>Run a test to start tracking durations.</small>'
+ $('causes').textContent=info.count+' runs · '+info.recovered+' fallback selections · Most frequent failed selectors: '+(info.top.map(([s,n])=>s+' ('+n+')').join(', ')||'none')
+ const rows=await api('history/'+project()),n=rows.length,k=rows.filter(r=>r.status==='Passed').length
+ $('open12').hidden=n<2
+ showHealth(rows)
+ $('stats').innerHTML=['Recent runs','Passed','Failed','Pass rate'].map((s,i)=>'<div><small>'+s+'</small><b class="'+['','pass','fail',''][i]+'">'+[n,k,n-k,n?Math.round(k*100/n)+'%':'—'][i]+'</b></div>').join('')
+ $('history').innerHTML=n?rows.map(r=>`<button data-id="${r.id}"><b class="${r.status==='Passed'?'pass':'fail'}">${r.status}</b>#${r.id} · ${esc(r.title)}<small>${r.created} · ${r.viewport} · ${r.browser} · ${r.build} · ${r.duration} ms ${r.baseline ? (r.pixels ? " · Visual change" : " · Visual match")+" vs #"+r.baseline : ""}</small></button>`).join(''):'<p id="empty">Your first run will appear here.</p>'
+ filterHistory()
+}
+async function task(fn){
+ const controls=[...document.querySelectorAll('main button,main textarea,main select')]
+ controls.forEach(b=>b.disabled=true)
+ $('error').textContent=''
+ try{await fn()}catch(e){$('error').textContent=e.message;$('hint').textContent='Review your settings and try again.'}
+ finally{controls.forEach(b=>b.disabled=false);$('save').disabled=$('print').disabled=!report}
+}
+async function plan(){
+ render(null)
+ const r=await api('plan',payload())
+ $('risk').textContent=r.risk.message
+ $('hint').textContent='Intent · '+r.intent+'   /   '+r.steps.length+' browser steps'
+ render(r)
+}
+async function select(){
+ $('matrixBox').hidden=true;$('searchRuns').value='';$('statusFilter').value=''
+ $('answer').textContent='';$('order').textContent='';$('browser').value='msedge'
+ const demo=project()===1
+ $('build').hidden=document.querySelector('nav').hidden=!demo
+ $('custom').hidden=demo
+ $('heading').textContent=demo?'Describe a shopping flow':'Name your test'
+ $('req').value=demo?'Add 2 notebooks, apply SAVE10 and checkout':'Check page heading'
+ $('steps').value='visible | h1'
+ $('url').textContent=projects.find(p=>p.id===project()).url
+ $('library').replaceChildren();known='';$('stream').replaceChildren();await refresh();await plan();await poll()
+}
+async function init(id=1){
+ projects=await api('projects')
+ $('projects').replaceChildren(...projects.map(p=>new Option(p.name,p.id)))
+ $('projects').value=id
+ await select()
+}
+$('projects').onchange=()=>task(select)
+$('plan').onclick=()=>task(plan)
+$('run').onclick=()=>task(async()=>{
+ await plan()
+ $('hint').textContent='Running in a fresh browser session…'
+ const id=await waitForRun()
+ if(!id){$('hint').textContent='Cancelled · No result saved. Completed actions remain in effect.';await poll();return}
+ render(await api('result/'+id))
+ $('hint').textContent='Run #'+id+' · '+report.status+' · Screenshot saved below'
+ await refresh()
+})
+$('history').onclick=e=>{
+ const b=e.target.closest('button')
+ if(b)task(async()=>{
+ const r=await api('result/'+b.dataset.id)
+ $('viewport').value=r.viewport||'desktop';$('browser').value=r.browser||'msedge';$('req').value=r.title
+ if(project()===1)$('build').value=r.build
+ else $('steps').value=r.steps.map(s=>[s.action,s.selector,s.value,...(s.fallback?[s.fallback]:[])].join(' | ')).join('\n')
+ $('risk').textContent=''
+ $('hint').textContent='Loaded run #'+r.id+'. Run again to compare.'
+ render(r)
+ })
+}
+for(const b of document.querySelectorAll('[data-q]'))b.onclick=()=>task(async()=>{$('req').value=b.dataset.q;await plan()})
+for(const id of ['req','build','steps'])$(id).oninput=()=>{render(null);$('risk').textContent='';$('hint').textContent='Changes ready for preview.'}
+$('new').onclick=()=>$('dialog').showModal()
+$('cancel').onclick=()=>$('dialog').close()
+$('form').onsubmit=async e=>{
+ e.preventDefault()
+ try{
+ const id=await api('projects',{name:$('name').value,url:$('address').value})
+ $('form').reset();$('problem').textContent=''
+ await task(()=>init(id));$('dialog').close()
+ }catch(e){$('problem').textContent=e.message}
+}
+$('print').onclick=()=>window.print()
+$('save').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}))
+ a.download='testforge-'+report.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+$('draft').onclick=()=>task(async()=>{
+ $('hint').textContent='Waiting for local Ollama…'
+ const r=await api('draft',{prompt:$('req').value,model:$('model').value})
+ $('steps').value=r.steps.map(s=>[s.action,s.selector,s.value].join(' | ')).join('\n')
+ await plan()
+ $('hint').textContent='Review the generated selectors and values. Nothing has run yet.'
+})
+function openStudio(){
+ $('bell10').hidden=false
+ $('gate').hidden=true
+ document.querySelector('main').hidden=false
+ $('logout').hidden=false
+ $('who').textContent=sessionStorage.account
+ task(()=>init())
+}
+$('auth').onsubmit=async e=>{
+ e.preventDefault()
+ const action=e.submitter?.id||'login'
+ try{
+ const r=await api(action,{name:$('user').value,password:$('pass').value})
+ sessionStorage.token=r.token;sessionStorage.account=r.name
+ $('auth').reset();openStudio()
+ }catch(err){$('authError').textContent=err.message}
+}
+$('logout').onclick=async()=>{
+ try{await api('logout',{})}finally{sessionStorage.clear();location.reload()}
+}
+let known='',library=[],fetching=false,previous=''
+async function poll(){
+ if(fetching||!project()||!sessionStorage.token)return
+ fetching=true
+ try{
+ const p=project(), data=await api('queue/'+p)
+ if(p!==project())return
+ const key=JSON.stringify([p,data.suites])
+ if(key!==known){
+ known=key;library=data.suites
+ $('library').innerHTML=library.map(s=>`<div class="row"><label><input type="checkbox" value="${s.id}"> ${esc(s.name)}</label><i>${JSON.parse(s.payload).browser||"msedge"} · ${s.priority}/100 · ${s.evidence}</i><span class="spacer"></span><small>${s.minutes?'Every '+s.minutes+' min · next '+new Date(s.due*1000).toLocaleTimeString():'Manual'}</small><button data-load="${s.id}">Load</button><select aria-label="Schedule ${s.id}" data-time="${s.id}">${[0,1,15,60,1440].map(n=>'<option value="'+n+'" '+(n===s.minutes?'selected':'')+'>'+(n?'Every '+n+' min':'Off')+'</option>').join('')}</select><button data-remove="${s.id}">Remove</button></div>`).join('')||'<p>No saved tests yet.</p>'
+ }
+ const jobs=data.jobs
+ observe10(p,jobs)
+ const running=jobs.filter(j=>j.state==='Running').length
+ $('jobTitle').textContent='Execution log · '+running+' running · '+jobs.filter(j=>j.state==='Queued').length+' queued'
+ const html=jobs.filter((j,i)=>i<10||['Running','Queued','Stopping'].includes(j.state)).map(j=>`<div><b class="${j.state==='Passed'?'pass':['Failed','Error'].includes(j.state)?'fail':''}">${j.state}</b> · #${j.id} · ${esc(j.label)} ${['Running','Queued'].includes(j.state)?'<button data-stop="'+j.id+'">'+(j.state==='Queued'?'Cancel':'Stop')+'</button>':''} ${j.result?'<button data-result="'+j.result+'">View #'+j.result+'</button>':''}<pre>${esc(j.log)}</pre></div>`).join('')||'<p>Run a test to see its steps here.</p>'
+ if($('stream').innerHTML!==html)$('stream').innerHTML=html
+ const newest=jobs.reduce((v,j)=>Math.max(v,j.result||0),0)
+ if(previous!==p+'-'+newest){previous=p+'-'+newest;await refresh()}
+ }finally{fetching=false}
+}
+setInterval(()=>poll().catch(e=>$('error').textContent=e.message),1150)
+$('keep').onclick=()=>task(async()=>{
+ await api('library?name='+encodeURIComponent($('suiteName').value),payload())
+ $('suiteName').value=''
+ await poll()
+})
+$('batch').onclick=()=>task(async()=>{
+ const ids=[...$('library').querySelectorAll(':checked')].filter(e=>e.tagName==='INPUT').map(e=>Number(e.value))
+ if(!ids.length)throw Error('Select at least one saved suite.')
+ const score=id=>library.find(s=>s.id===id).priority
+ ids.sort((a,b)=>score(b)-score(a))
+ await api('batch',{ids});$('live').open=true;await poll()
+})
+$('library').onchange=e=>{
+ if(e.target.dataset.time)task(async()=>{
+ await api('schedule/'+e.target.dataset.time,{minutes:Number(e.target.value)})
+ await poll()
+ })
+}
+function restore(r){
+ $('viewport').value=r.viewport||'desktop';$('browser').value=r.browser||'msedge';$('req').value=r.title
+ if(project()===1)$('build').value=r.build
+ else $('steps').value=r.steps.map(s=>[s.action,s.selector,s.value,...(s.fallback?[s.fallback]:[])].join(' | ')).join('\n')
+}
+$('library').onclick=e=>{
+ const {remove,load}=e.target.dataset
+ if(remove&&confirm('Remove this saved suite and its schedule? Existing jobs and results stay available.'))task(async()=>{
+ await api('remove/'+remove,{});await poll()
+ })
+ if(load)task(async()=>{
+ restore(JSON.parse(library.find(s=>s.id===Number(load)).payload))
+ await plan()
+ })
+}
+async function stopJob13(button,id){
+ button.disabled=true
+ try{
+   const state=await api('cancel/'+id,{})
+   button.textContent=state==='Cancelled'?'Cancelled':'Stopping…'
+   await poll()
+ }catch(e){$('error').textContent=e.message;button.disabled=false}
+}
+$('stop13').onclick=()=>stopJob13($('stop13'),$('stop13').dataset.job)
+$('stream').onclick=e=>{
+ if(e.target.dataset.stop)return stopJob13(e.target,e.target.dataset.stop)
+ if(e.target.dataset.result)task(async()=>{
+ const r=await api('result/'+e.target.dataset.result)
+ restore(r);render(r);$('title').scrollIntoView()
+ })
+}
+async function waitForRun(){
+ const number=await api('enqueue',payload())
+ clear9();job9=number;live9=true;$('viewer').hidden=false;$('mode').textContent='LIVE BROWSER · JOB '+number
+ $('emptyFrame').textContent='Waiting for the first frame…'
+ $('viewer').scrollIntoView({block:'center'})
+ $('live').open=true
+ const stop=$('stop13')
+ stop.hidden=false;stop.disabled=false;stop.dataset.job=number;stop.textContent='Stop test'
+ try{
+ while(true){
+ const j=await api('job/'+number)
+ await fetchFrames9(number)
+ if(j.state==='Stopping'){stop.disabled=true;stop.textContent='Stopping…'}
+ if(j.state==='Cancelled'){clear9();return null}
+ if(j.result||['Interrupted','Error'].includes(j.state)){live9=false;$('mode').textContent='BROWSER REPLAY · '+j.state}
+ $('hint').textContent=j.state+' · '+(j.log.trim().split('\n').pop()||'Waiting for browser')
+ if(j.result)return j.result
+ if(!['Queued','Running','Stopping'].includes(j.state))throw Error(j.log)
+ await new Promise(resolve=>setTimeout(resolve,450))
+ }
+ }finally{stop.hidden=true;live9=false}
+}
+async function showVisual(r){
+ $('visual').hidden=!r?.id
+ $('overlay').hidden=true
+ $('pin').hidden=r?.status!=='Passed'
+ if(!r?.id)return
+ $('difference').textContent='Looking for baseline…'
+ const v=await api('visual/'+r.id)
+ if(report?.id!==r.id)return
+ $('difference').textContent=v.error||(!v.baseline?'Choose a passing run as the reference for this project and test title.':v.baseline===r.id?'This run is the reference.':'Compared with #'+v.baseline+' · '+v.count+' pixels changed ('+v.percent+'%). '+(v.count?'Changes shown in pink.':'No visible change above tolerance.'))
+ if(v.count){$('overlay').src='data:image/png;base64,'+v.overlay;$('overlay').hidden=false}
+}
+$('pin').onclick=()=>task(async()=>{
+ if(!report)return
+ await api('baseline/'+report.id,{})
+ await showVisual(report)
+})
+
+$('reviewTab').onclick=()=>{
+ toggleLab(false)
+ $('studio').hidden=true
+ $('reviewPanel').hidden=false
+ $('studioTab').setAttribute('aria-pressed',false)
+ $('reviewTab').setAttribute('aria-pressed',true)
+}
+$('source').oninput=()=>{$('findings').textContent='';$('advice').textContent=''}
+$('analyze').onclick=async()=>{
+ $('analyze').disabled=true
+ $('source').disabled=true
+ $('findings').textContent='Reviewing locally…'
+ $('advice').textContent=''
+ try{
+ const data=await api('review',{source:$('source').value,ai:$('aiAdvice').checked})
+ $('findings').innerHTML=data.functions.map(f=>`<div class="finding"><strong>${esc(f.name)}()</strong><small>Line ${f.line} · ${f.branches} decision points</small>${f.tips.map(t=>'<p>'+esc(t)+'</p>').join('')}</div>`).join('')
+ if(data.advice)$('advice').textContent='Qwen suggestions · Verify before use\n'+data.advice
+ }catch(e){$('findings').textContent=e.message}
+ finally{$('analyze').disabled=false;$('source').disabled=false}
+}
+$('askForm').onsubmit=async e=>{
+ e.preventDefault()
+ const p=project()
+ $('answer').textContent='Checking this project…'
+ try{
+ const response=await api('ask/'+p,{question:$('question').value})
+ if(p===project())$('answer').textContent=response
+ }catch(err){$('answer').textContent=err.message}
+}
+for(const b of document.querySelectorAll('[data-ask]'))b.onclick=()=>{
+ $('question').value=b.dataset.ask
+ $('askForm').requestSubmit()
+}
+$('pdf').onclick=()=>task(async()=>{
+ $('pdf').textContent='Preparing…'
+ try{
+ const res=await fetch('/report/'+project(),{headers:{Authorization:'Bearer '+sessionStorage.token}})
+ if(!res.ok)throw Error(res.status===400?'Run a test first.':'PDF export failed. Check Edge and your session.')
+ const url=URL.createObjectURL(await res.blob())
+ const link=document.createElement('a')
+ link.download='TestForge-project-'+project()+'.pdf';link.href=url;link.click()
+ setTimeout(()=>URL.revokeObjectURL(url),3000)
+ }finally{$('pdf').textContent='↓ Quality PDF'}
+})
+$('browser').onchange=()=>{render(null);$('hint').textContent='Browser changed. Preview the test before running.'}
+$('recommended').onclick=()=>{
+ const best=library.slice().sort((a,b)=>b.priority-a.priority).slice(0,3)
+ const ids=new Set(best.map(x=>x.id))
+ for(const box of $('library').querySelectorAll('input'))box.checked=ids.has(+box.value)
+ $('order').textContent=best.map(x=>x.name).join(' → ')||'Save a suite to get a recommendation.'
+}
+$('repoTab').onclick=()=>{
+ toggleLab(false);$('studio').hidden=true;$('repoPanel').hidden=false
+ $('studioTab').setAttribute('aria-pressed',false);$('repoTab').setAttribute('aria-pressed',true)
+}
+async function analyzeFolder(sample){
+ $('scan').disabled=$('sampleRepo').disabled=true
+ $('repoResults').hidden=true
+ $('scanStatus').textContent='Reading Python files…'
+ try{
+ let files=[]
+ if(sample)files=[{path:'prices.py',source:'def shipping(total: int):\n    if total >= 500:\n        return 0\n    return 50\n'},{path:'units.py',source:'def double(x: int):\n    return x * 2\n'}]
+ else {
+ const chosen=Array.from($('folder').files).filter(f=>f.name.endsWith('.py')&&!f.webkitRelativePath.split('/').slice(1).some(p=>['.git','.venv','venv','node_modules','__pycache__','site-packages','build','dist'].includes(p)))
+ if(!chosen.length||chosen.length>150||chosen.reduce((n,f)=>n+f.size,0)>2500000)throw Error('Choose a folder with 1–150 Python files up to 2.5 MB in total.')
+ for(const f of chosen)files.push({path:f.webkitRelativePath.split('/').slice(1).join('/'),source:await f.text()})
+ }
+ const d=await api('repository',{files})
+ const max=Math.max(1,...d.rows.map(r=>r.decisions))
+ $('scanStatus').textContent=d.rows.length+' files · '+d.rows.reduce((n,r)=>n+r.functions,0)+' functions · '+d.count+' generated tests. '+d.errors.join(' ')
+ $('fileRows').innerHTML='<table><tr><th>File</th><th>Lines</th><th>Functions</th><th>Decisions</th><th>Tests</th></tr>'+d.rows.map(r=>`<tr><td>${esc(r.path)}</td><td>${r.lines}</td><td>${r.functions}</td><td><meter min="0" max="${max}" value="${r.decisions}"></meter> ${r.decisions}</td><td>${r.tests}</td></tr>`).join('')+'</table>'
+ $('script').textContent=d.script||'No supported top-level functions found.'
+ $('exportTests').hidden=!d.script
+ $('exportTests').onclick=()=>downloadFile('test_generated.py',d.script)
+ $('repoResults').hidden=false
+ }catch(e){$('scanStatus').textContent=e.message}
+ finally{$('scan').disabled=$('sampleRepo').disabled=false}
+}
+$('scan').onclick=()=>analyzeFolder(false)
+$('sampleRepo').onclick=()=>analyzeFolder(true)
+$('cov').onchange=async()=>{
+ try{
+ const file=$('cov').files[0]
+ if(!file||file.size>20000000)throw Error()
+ const d=JSON.parse(await file.text()),t=d.totals
+ function ratio(a,b){
+ if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||a>b)throw Error()
+ return b?(100*a/b).toFixed(1)+'% ('+a+'/'+b+')':'No data'
+ }
+ const files=Object.entries(d.files).sort((a,b)=>b[1].missing_lines.length-a[1].missing_lines.length)
+ $('covInfo').textContent='Lines · '+ratio(t.covered_lines,t.num_statements)+'\nBranches · '+(d.meta.branch_coverage?ratio(t.covered_branches,t.num_branches):'Not collected')+'\n'+files.filter(([,v])=>v.missing_lines.length).slice(0,6).map(([k,v])=>k+' · missed lines '+v.missing_lines.slice(0,10).join(', ')+(v.missing_lines.length>10?'…':'')).join('\n')
+ }catch{$('covInfo').textContent='Choose a valid Coverage.py JSON report up to 20 MB.'}
+}
+async function investigate(ai){
+ const id=report?.id
+ if(!id)return
+ $('causeText').textContent='Checking failure history…'
+ try{
+ const d=await api('investigate/'+id+'?ai='+ai)
+ if(report?.id===id)$('causeText').textContent=d.evidence+(d.suggestion?'\nQwen hypothesis · '+d.suggestion:'')
+ }catch(e){if(report?.id===id)$('causeText').textContent=e.message}
+}
+$('hypothesis').onclick=()=>investigate(true)
+function showHealth(rows){
+ const tests=rows.length,visual=rows.filter(r=>r.pixels!=null)
+ const passed=rows.filter(r=>r.status==='Passed').length
+ const stable=visual.filter(r=>!r.pixels).length
+ const score=tests?Math.round(100*(visual.length?.8*passed/tests+.2*stable/visual.length:passed/tests)):0
+ $('health').innerHTML='<div class="dial" style="--level:'+score+'%"><strong>'+(tests?score:'—')+'</strong></div><div><h2>Project health</h2><p>'+ (tests?passed+'/'+tests+' passed · '+stable+'/'+visual.length+' visual matches':'Run a test to start scoring.')+'</p><small>Last 50 runs · 80% functional pass rate + 20% visual match rate. Without comparisons, only pass rate counts.</small></div>'
+}
+async function summary(){
+ const [items,copies]=await Promise.all([api('overview'),api('snapshots')])
+ const runs=items.flatMap(x=>x.runs),fails=runs.filter(x=>x.status==='Failed')
+ $('totals').innerHTML=['Projects','Runs','Failures','Schedules'].map((x,i)=>'<div>'+x+'<b>'+[items.length,runs.length,fails.length,items.reduce((n,p)=>n+p.schedules,0)][i]+'</b></div>').join('')
+ $('portfolio').innerHTML=items.map(p=>{
+ const n=p.runs.length,f=p.runs.find(r=>r.status==='Failed')
+ return `<div class="projectRow"><div><strong>${esc(p.name)}</strong><p>${n?p.runs[0].created+' UTC':'No runs yet'}</p></div><div><b>${n?Math.round(100*p.runs.filter(r=>r.status==='Passed').length/n)+'% passed':'Ready'}</b><div class="strip">${p.runs.slice(0,20).reverse().map(r=>'<span title="#'+r.id+' '+r.status+'" class="'+r.status+'"></span>').join('')}</div></div><div>${f?'<button data-fail="'+f.id+'" data-p="'+p.id+'">Review failure #'+f.id+'</button>':''}</div><button data-p="${p.id}">Open studio</button></div>`
+ }).join('')
+ $('copies').innerHTML=copies.map(c=>`<div class="row"><small>${new Date(c.created*1000).toLocaleString()} · ${Math.ceil(c.size/1024)} KB · ${c.key.slice(0,6)}</small><span class="spacer"></span><button data-get="${c.key}">Download</button><button data-revert="${c.key}">Restore</button></div>`).join('')||'<p>No backups yet.</p>'
+}
+async function operation(fn){
+ $('opStatus').textContent=''
+ try{await fn()}catch(e){$('opStatus').textContent=e.message}
+}
+$('overviewTab').onclick=()=>{
+ toggleLab(false);$('studio').hidden=true;$('overview').hidden=false
+ $('studioTab').setAttribute('aria-pressed',false);$('overviewTab').setAttribute('aria-pressed',true)
+ operation(summary)
+}
+$('reloadOverview').onclick=()=>operation(summary)
+$('connectApp').onclick=()=>{toggleLab(false);$('new').click()}
+$('portfolio').onclick=e=>{
+ const {p,fail}=e.target.dataset
+ if(p)task(async()=>{
+ toggleLab(false);$('projects').value=p;await select()
+ if(fail){const r=await api('result/'+fail);restore(r);render(r);$('title').scrollIntoView()}
+ })
+}
+$('backup').onclick=()=>operation(async()=>{await api('snapshots',{});await summary();$('opStatus').textContent='Snapshot saved.'})
+$('copies').onclick=e=>operation(async()=>{
+ const {get,revert}=e.target.dataset
+ if(get){
+ const res=await fetch('/snapshots/'+get,{headers:{Authorization:'Bearer '+sessionStorage.token}})
+ if(!res.ok)throw Error('Download failed')
+ const a=document.createElement('a');a.href=URL.createObjectURL(await res.blob());a.download='TestForge-'+get+'.sqlite';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ }
+ if(revert&&prompt('Replace this workspace and pause schedules? A recovery snapshot will be created. Type RESTORE to continue.')==='RESTORE'){
+ await api('restore/'+revert,{confirm:'RESTORE'});location.reload()
+ }
+})
+$('coach').onclick=async()=>{
+ const p=project();$('coach').disabled=true;$('answer').textContent='Checking recent runs locally…'
+ try{const a=await api('coach/'+p,{question:$('question').value||'Why did the latest test fail?'})
+ if(p===project())$('answer').textContent=a.evidence+'\nQwen suggestion · '+a.tip+'\nRecent runs · '+a.runs.join(', ')
+ }catch(e){$('answer').textContent=e.message}finally{$('coach').disabled=false}
+}
+$('starter').onclick=()=>{
+ $('steps').value='visible | h1'
+ $('req').value='Check page heading'
+ task(plan)
+}
+
+let frames9=[],cursor9=0,playing9,job9=null,live9=false
+function pause9(){clearInterval(playing9);playing9=null;$('play').textContent='Play'}
+function clear9(){
+ pause9();frames9=[];cursor9=0;job9=null;live9=false
+ $('screen').hidden=true;$('trace').replaceChildren();$('emptyFrame').hidden=false
+ $('timeline').max=0;$('timeline').value=0;$('frameTitle').textContent='Starting browser'
+ $('viewer').hidden=true
+}
+function seek9(i){
+ if(!frames9.length)return
+ cursor9=Math.max(0,Math.min(i,frames9.length-1))
+ const f=frames9[cursor9]
+ $('emptyFrame').hidden=true;$('screen').hidden=false;$('screen').src='data:image/jpeg;base64,'+f.image
+ $('timeline').max=frames9.length-1;$('timeline').value=cursor9
+ $('frameTitle').textContent=f.index+' · '+f.label
+ $('trace').innerHTML=frames9.map((s,n)=>`<button data-frame="${n}" class="${cursor9===n?'active':''} ${s.status==='Failed'?'fail':''}">${s.index} · ${esc(s.label)} · ${esc(s.status)}</button>`).join('')
+ const active=$('trace').querySelector('.active')
+ $('trace').scrollTop=active.offsetTop-$('trace').firstElementChild.offsetTop-80
+}
+async function fetchFrames9(number){
+ const added=await api('frames/'+number+'?offset='+frames9.length)
+ if(job9!==number)return
+ frames9.push(...added)
+ if(added.length)seek9(live9?frames9.length-1:0)
+}
+$('trace').onclick=e=>{if(e.target.dataset.frame){pause9();seek9(+e.target.dataset.frame)}}
+$('previous').onclick=()=>{pause9();seek9(cursor9-1)}
+$('next').onclick=()=>{pause9();seek9(cursor9+1)}
+$('timeline').oninput=e=>{pause9();seek9(+e.target.value)}
+$('play').onclick=()=>{
+ if(playing9)return pause9()
+ if(cursor9>=frames9.length-1)seek9(0)
+ $('play').textContent='Pause'
+ playing9=setInterval(()=>cursor9>=frames9.length-1?pause9():seek9(cursor9+1),800)
+}
+$('hideReplay').onclick=()=>{pause9();$('viewer').hidden=true}
+$('replayLast').onclick=()=>task(async()=>{
+ const id=report.job
+ clear9();job9=id;$('viewer').hidden=false;$('mode').textContent='BROWSER REPLAY'
+ $('emptyFrame').textContent='Frames expired or unavailable. Run again to record a new trace.'
+ await fetchFrames9(id);$('viewer').scrollIntoView({block:'center'})
+})
+let elements9=[],draft9=[]
+function builder9(){
+ $('draftSteps').textContent=draft9.join('\n')
+ $('pickerMessage').textContent=''
+}
+function choose9(i){
+ $('element').value=i
+ const c=elements9[i]
+ $('locator').textContent=c.selector
+ $('action').value=c.kind==='input'||c.kind==='textarea'?'fill':c.kind==='button'||c.kind==='a'?'click':'visible'
+ $('action').onchange()
+ for(const b of $('pins').children)b.classList.toggle('active',Number(b.dataset.n)===i)
+}
+$('action').onchange=()=>{
+ const a=$('action').value
+ $('entry').hidden=!['text','fill'].includes(a)
+ $('entry').value=a==='text'?elements9[$('element').value].text:''
+}
+$('element').onchange=e=>choose9(+e.target.value)
+$('inspect9').onclick=()=>task(async()=>{
+ $('hint').textContent='Loading your local page in Edge…'
+ const data=await api('inspect-ui/'+project(),{})
+ elements9=data.controls
+ if(!elements9.length)throw Error('No supported controls in the first viewport. Enter steps manually.')
+ $('previewPage').src='data:image/jpeg;base64,'+data.image
+ $('element').replaceChildren(...elements9.map((c,i)=>new Option(c.kind+' · '+c.label,i)))
+ $('pins').innerHTML=elements9.map((c,i)=>`<button data-n="${i}" aria-label="Element ${i+1}" style="left:${c.x/10.6}%;top:${c.y/6.8}%;width:${c.w/10.6}%;height:${c.h/6.8}%"></button>`).join('')
+ draft9=[];builder9();choose9(0);$('picker').showModal()
+ $('hint').textContent='Review your actions before running.'
+})
+$('pins').onclick=e=>{if(e.target.dataset.n)choose9(+e.target.dataset.n)}
+$('append').onclick=()=>{
+ const a=$('action').value,v=$('entry').value
+ if(draft9.length>=20||v.includes('|')||v.length>300)return $('pickerMessage').textContent='Limit 20 steps. Values may contain up to 300 characters without pipes.'
+ draft9.push([a,elements9[$('element').value].selector,...(['text','fill'].includes(a)?[v]:[])].join(' | '));builder9()
+}
+$('undo').onclick=()=>{draft9.pop();builder9()}
+$('closePicker').onclick=()=>$('picker').close()
+$('apply').onclick=()=>{
+ if(!draft9.some(s=>/^(text|visible) /.test(s)))return $('pickerMessage').textContent='Include a text or visibility check.'
+ $('steps').value=draft9.join('\n');$('picker').close();task(plan)
+}
+$('exportCI').onclick=()=>task(async()=>{
+ const r=await fetch('/workflow',{method:'POST',headers:{'Content-Type':'application/json','X-Forge':'1',Authorization:'Bearer '+sessionStorage.token},body:JSON.stringify(payload())})
+ if(!r.ok)throw Error('Check your plan before exporting.')
+ const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download='testforge-actions.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ $('hint').textContent='Bundle exported. Read testforge/USAGE.txt before committing.'
+})
+let lastGroup=[]
+function filterHistory(){
+ const needle=$('searchRuns').value.toLowerCase().trim(),state=$('statusFilter').value
+ const rows=[...$('history').querySelectorAll('button')]
+ for(const b of rows)b.hidden=!(b.textContent.toLowerCase().includes(needle)&&(!state||b.querySelector('b').textContent===state))
+ $('matchCount').textContent=rows.length&&rows.every(b=>b.hidden)?'No runs match these filters.':''
+}
+$('searchRuns').oninput=filterHistory
+$('statusFilter').onchange=filterHistory
+$('compareBrowsers').onclick=()=>task(async()=>{
+ await plan()
+ if(project()!==1&&!confirm('Run these same steps three times against your local app? Use independent test data.'))return
+ $('matrixBox').hidden=false
+ const group=['msedge','chrome','firefox'].map(browser=>({browser,state:'Queued'}))
+ lastGroup=group
+ const draw=()=>{$('matrixRows').innerHTML=group.map(g=>`<div><strong>${esc(g.browser)}</strong><p class="${g.state==='Passed'?'pass':['Failed','Error'].includes(g.state)?'fail':''}">${esc(g.state)}</p>${g.result?'<button data-run="'+g.result+'">View #'+g.result+' · '+g.ms+' ms</button>':'<small>'+esc(g.note||'Waiting for worker')+'</small>'}</div>`).join('')}
+ draw();$('matrixBox').scrollIntoView({block:'center'})
+ const spec=payload()
+ await Promise.all(group.map(async g=>{
+ try{
+ const id=await api('enqueue',{...spec,browser:g.browser})
+ while(true){
+ const j=await api('job/'+id)
+ g.state=j.state;g.note=j.log.trim().split('\n').pop()
+ if(j.result){const r=await api('result/'+j.result);g.result=j.result;g.ms=r.duration}
+ draw()
+ if(!['Running','Queued','Stopping'].includes(j.state))break
+ await new Promise(resolve=>setTimeout(resolve,550))
+ }
+ }catch(e){g.state='Error';g.note=e.message;draw()}
+ }))
+ $('hint').textContent=group.filter(g=>g.state==='Passed').length+' of 3 browsers passed. Select a result to inspect its steps.'
+ await refresh()
+})
+$('matrixRows').onclick=e=>{
+ if(e.target.dataset.run)task(async()=>{
+ const r=await api('result/'+e.target.dataset.run)
+ restore(r);render(r);$('title').scrollIntoView({block:'center'})
+ })
+}
+const alerts10=[],seen10=new Map()
+let unread10=0
+function notify10(msg){
+ alerts10.unshift(new Date().toLocaleTimeString()+' · '+msg)
+ alerts10.splice(25)
+ $('bell10').textContent='Updates ('+(++unread10)+')'
+ const div=document.createElement('div');div.textContent=msg;$('toasts').append(div)
+ setTimeout(()=>div.remove(),4200)
+}
+$('bell10').onclick=()=>{
+ $('alerts10').replaceChildren(...(alerts10.length?alerts10:['No updates yet.']).map(m=>{const p=document.createElement('p');p.textContent=m;return p}))
+ unread10=0;$('bell10').textContent='Updates';$('bellPanel').showModal()
+}
+$('dismiss10').onclick=()=>$('bellPanel').close()
+function observe10(p,jobs){
+ const last=seen10.get(p)
+ if(last)for(const j of jobs){
+ if(['Passed','Failed','Error','Cancelled'].includes(j.state)&&(!last.has(j.id)||last.get(j.id)!==j.state))notify10(j.state+' · '+j.label.slice(0,80))
+ }
+ seen10.set(p,new Map(jobs.map(j=>[j.id,j.state])))
+}
+let model10={},changing10=0
+const active10=()=>Number($('p10').value)
+function method10(){
+ const post=$('method10').value==='POST'
+ $('body10').hidden=!post
+ $('repeat10').disabled=post
+ if(post)$('repeat10').value=1
+}
+function fields10(s){
+ for(const k of ['method','path','status','repeat','limit','contains','body'])$(k+'10').value=s[k]??''
+ method10()
+}
+function payload10(){
+ const spec={}
+ for(const k of ['method','path','status','repeat','limit','contains','body'])spec[k]=['status','repeat','limit'].includes(k)?Number($(k+'10').value):$(k+'10').value
+ if(spec.method==='GET')spec.body=''
+ return spec
+}
+$('method10').onchange=()=>{
+ method10()
+ if(active10()===1){
+ $('path10').value=$('method10').value==='POST'?'/quote':'/products'
+ if(!$('body10').value)$('body10').value='{"quantity":2,"code":"SAVE10"}'
+ }
+}
+function draw10(){
+ $('templates').replaceChildren(new Option('Saved checks',''),...model10.templates.map((t,i)=>new Option(t.name,String(i))))
+ $('history10').innerHTML=model10.runs.map(r=>`<div class="row record10"><b class="${r.passed?'pass':'fail'}">${r.passed?'Passed':'Failed'}</b><span>${r.method} ${esc(r.path)}</span><small>${r.created} UTC</small><span class="spacer"></span><span>${r.status} · Median ${r.median} ms · p95 ${r.p95} ms</span></div>`).join('')||'<p>No checks yet.</p>'
+ $('tips10').innerHTML=model10.tips.map(t=>`<div class="record10"><b>${esc(t.label)}</b><p>${esc(t.reason)}</p><button data-pick="${t.id}">Load in studio</button></div>`).join('')||'<p>Run a browser test to get recommendations.</p>'
+}
+async function update10(reset=false){
+ const id=active10(),seq=++changing10
+ const data=await api('lab/'+id)
+ if(seq!==changing10||id!==active10())return
+ model10=data;draw10()
+ $('agentBuilder').hidden=id===1
+ if(reset){$('use10').hidden=true;$('proposal10').textContent='';$('prompt10').value=id===1?'What should I test next?':'Check that the main heading is visible'}
+ if(reset){
+ $('origin10').textContent=id===1?'In-process demo · GET /products or POST /quote. Timings exclude network latency.':new URL(projects.find(p=>p.id===id).url).origin
+ fields10({method:'GET',path:id===1?'/products':'/',body:'{"quantity":2,"code":"SAVE10"}',status:200,repeat:3,limit:1500})
+ $('memory10').value=data.note
+ for(const k of ['output10','advice10','saved10','bars10','numbers10'])$(k).textContent=''
+ $('name10').value='';$('summary10').textContent='Send a request to see check results.'
+ }
+}
+async function action10(fn){
+ $('error10').textContent=''
+ try{await fn()}catch(e){$('error10').textContent=e.message}
+}
+function open10(agent){
+ toggleLab(false);$('studio').hidden=true;$('tools10').hidden=false
+ $('studioTab').setAttribute('aria-pressed',false)
+ $(agent?'agentTab':'apiTab').setAttribute('aria-pressed',true)
+ $('agent10').hidden=!agent;$('api10').hidden=agent
+ $('toolTitle').textContent=agent?'Testing assistant':'API workspace'
+ $('p10').replaceChildren(...projects.map(p=>new Option(p.name,p.id)))
+ $('p10').value=project()
+ action10(()=>update10(true))
+}
+$('apiTab').onclick=()=>open10(false)
+$('agentTab').onclick=()=>open10(true)
+$('p10').onchange=()=>action10(async()=>{
+ $('use10').hidden=true;$('agentBuilder').hidden=true;
+ $('projects').value=active10()
+ await select();await update10(true)
+})
+$('templates').onchange=()=>{
+ const t=model10.templates[$('templates').value]
+ if(t){fields10(JSON.parse(t.payload));$('name10').value=t.name}
+}
+$('save10').onclick=()=>action10(async()=>{
+ const name=$('name10').value.trim()
+ if(model10.templates.some(t=>t.name===name)&&!confirm('Replace this saved check?'))return
+ await api('template/'+active10()+'?name='+encodeURIComponent(name),payload10())
+ await update10();notify10('Saved check · '+name)
+})
+$('send10').onclick=()=>action10(async()=>{
+ const p=active10(),spec=payload10()
+ $('send10').disabled=true;$('summary10').textContent='Running checks…'
+ for(const k of ['output10','bars10','numbers10'])$(k).textContent=''
+ try{
+ const d=await api('probe/'+p,spec)
+ if(p!==active10())return
+ const peak=Math.max(.01,...d.samples.map(s=>s.ms))
+ $('bars10').innerHTML=d.samples.map(s=>`<div title="${s.status} · ${s.ms} ms" style="height:${100*s.ms/peak}%;background:${s.passed?'#54dcb3':'#ff9284'}"></div>`).join('')
+ $('numbers10').innerHTML=['Last status','Median','p95'].map((s,i)=>'<div><small>'+s+'</small><b>'+[d.samples.at(-1).status,d.median+' ms',d.p95+' ms'][i]+'</b></div>').join('')
+ $('summary10').textContent=(d.passed?'Passed':'Failed')+' · '+d.samples.filter(s=>s.passed).length+'/'+d.samples.length+' checks passed. '+d.samples.map((s,i)=>s.passed?'':'#'+(i+1)+' '+[s.status!==spec.status?'status '+s.status:'',!s.match?'text missing':'',s.ms>spec.limit?'over time limit':''].filter(Boolean).join(', ')).filter(Boolean).join(' · ')
+ try{$('output10').textContent=JSON.stringify(JSON.parse(d.body),null,2)}catch{$('output10').textContent=d.body+(d.truncated?'…':'')}
+ notify10((d.passed?'Passed':'Failed')+' · '+spec.method+' '+spec.path)
+ await update10()
+ }catch(e){$('summary10').textContent='Request stopped.';throw e}finally{$('send10').disabled=false}
+})
+$('remember10').onclick=()=>action10(async()=>{
+ await api('memory/'+active10(),{note:$('memory10').value})
+ $('saved10').textContent='Saved';notify10('Project memory updated')
+})
+$('memory10').oninput=()=>$('saved10').textContent='Unsaved changes'
+$('advise10').onclick=()=>action10(async()=>{
+ const id=active10();$('advise10').disabled=true;$('advice10').textContent='Reviewing recent runs…'
+ try{
+ const d=await api('coach/'+id,{question:$('prompt10').value})
+ if(active10()===id)$('advice10').textContent=d.evidence+'\n\nQwen suggestion · '+d.tip+'\n\nRuns reviewed · '+d.runs.join(', ')
+ }catch(e){$('advice10').textContent='';throw e}finally{$('advise10').disabled=false}
+})
+$('tips10').onclick=e=>{
+ const id=e.target.dataset.pick
+ if(id)action10(async()=>{
+ const r=await api('result/'+id)
+ if(r.project!==project())return
+ toggleLab(false);restore(r);await plan();$('hint').textContent='Loaded run #'+id+'. Review before running.'
+ })
+}
+let draft10=[],drag10=-1
+function rows10(){
+ $('wfError').textContent=''
+ graph11();$('rows10').replaceChildren()
+ draft10.forEach((s,i)=>{
+ const row=document.createElement('div');row.className='edit10';row.draggable=true
+ row.innerHTML='<strong>⠿ '+(i+1)+'</strong><select aria-label="Action"><option>visible</option><option>click</option><option>fill</option><option>text</option></select><input placeholder="CSS selector"><input placeholder="Value"><input placeholder="Backup selector"><div><button title="Move up">↑</button> <button title="Move down">↓</button> <button title="Remove">×</button></div>'
+ row.querySelectorAll('select,input').forEach((f,j)=>{
+ const k=['action','selector','value','fallback'][j]
+ f.value=s[k]||'';f.oninput=()=>s[k]=f.value
+ })
+ function move(a,b){
+ if(a<0||b<0||b>=draft10.length)return
+ draft10.splice(b,0,draft10.splice(a,1)[0]);rows10()
+ }
+ const btn=row.querySelectorAll('button')
+ btn[0].onclick=()=>move(i,i-1);btn[1].onclick=()=>move(i,i+1);btn[2].onclick=()=>{draft10.splice(i,1);rows10()}
+ row.ondragstart=e=>{drag10=i;e.dataTransfer.setData('text/plain',String(i))}
+ row.ondragover=e=>{e.preventDefault();row.classList.add('over')}
+ row.ondragleave=()=>row.classList.remove('over')
+ row.ondrop=e=>{e.preventDefault();move(drag10,i);drag10=-1}
+ row.ondragend=()=>drag10=-1
+ $('rows10').append(row)
+ })
+}
+$('editor10').onclick=()=>{
+ try{draft10=payload().steps;rows10();$('flow10').showModal()}catch(e){$('error').textContent=e.message}
+}
+$('add10').onclick=()=>{if(draft10.length<20){draft10.push({action:'visible'});rows10()}else $('wfError').textContent='Maximum 20 steps.'}
+$('close10').onclick=()=>$('flow10').close()
+$('apply10').onclick=async()=>{
+ try{
+ if(draft10.some(s=>!s.selector?.trim()||Object.values(s).some(v=>String(v).includes('|'))))throw Error('Enter selectors and remove pipe characters.')
+ const steps=draft10.map(s=>({...s,selector:s.selector.trim(),value:['click','visible'].includes(s.action)?'':s.value||''}))
+ await api('plan',{...payload(),steps})
+ $('steps').value=steps.map(s=>[s.action,s.selector,s.value,...(s.fallback?[s.fallback]:[])].join(' | ')).join('\n')
+ $('flow10').close();await task(plan)
+ }catch(e){$('wfError').textContent=e.message}
+}
+let proposal10=[],proposalProject=0
+$('build10').onclick=async()=>{
+ const p=active10()
+ $('build10').disabled=true;$('use10').hidden=true;$('proposal10').textContent='Reading visible page controls…'
+ try{
+ const {controls}=await api('inspect-ui/'+p,{})
+ if(!controls.length)throw Error('No visible controls found in the first viewport.')
+ const goal=$('prompt10').value.trim(),words=(goal+' '+model10.note).toLowerCase().match(/[a-z0-9]+/g)||[]
+ const ranked=controls.map((c,i)=>({...c,i,score:words.filter(w=>w.length>1&&(c.kind+' '+c.label+' '+c.selector).toLowerCase().includes(w)).length})).sort((a,b)=>b.score-a.score)
+ const map=ranked.slice(0,8).map((c,i)=>({...c,alias:'#e'+i}))
+ const catalog=map.map(c=>c.alias+' '+c.kind+' '+c.label.slice(0,20)).join(', ')
+ const heading=controls.filter(c=>c.kind==='h1')
+ const simple=heading.length===1&&/^(check that the main heading is visible|verify h1 is visible)[.!]?$/i.test(goal)
+ const prompt=simple?'Verify h1 is visible':(goal.slice(0,150)+' Use these CSS aliases only: '+catalog+' Project: '+model10.note.slice(0,60)).slice(0,495)
+ let suggested=[],message='Qwen draft using detected controls'
+ try{
+ const generated=await api('local-draft',{prompt,model:'local'})
+ suggested=generated.steps.map(s=>{
+ const matches=controls.filter(x=>x.kind===s.selector)
+ const c=matches.length===1?matches[0]:map.find(x=>x.alias===s.selector||x.selector===s.selector||('e'+map.indexOf(x))===s.selector)
+ if(!c||/[|\r\n]/.test(s.value)||s.action==='fill'&&!['input','textarea'].includes(c.kind))throw Error()
+ return {...s,selector:c.selector}
+ })
+ }catch{
+ message='Qwen draft unavailable or unmatched. Suggested visibility checks from the page'
+ suggested=map.slice(0,3).map(c=>({action:'visible',selector:c.selector,value:''}))
+ }
+ if(active10()!==p)return
+ proposalProject=p;proposal10=suggested
+ $('proposal10').textContent=message+'\n'+suggested.map((s,i)=>[i+1,s.action,s.selector,s.value].join(' ')).join('\n')
+ $('use10').hidden=false
+ }catch(e){$('proposal10').textContent=e.message}
+ finally{$('build10').disabled=false}
+}
+$('use10').onclick=()=>action10(async()=>{
+ if(project()!==proposalProject)throw Error('Draft a new plan for this project.')
+ toggleLab(false)
+ $('req').value=$('prompt10').value.trim()||'Check page controls'
+ $('steps').value=proposal10.map(s=>[s.action,s.selector,s.value].join(' | ')).join('\n')
+ await plan()
+ $('editor10').click()
+})
+let recStep=[],recordProject=0
+function log11(r){
+ $('debug11').hidden=!r?.id
+ $('events11').textContent=(r?.events||[]).map(e=>e.kind+'   '+e.detail).join('\n')||'No HTTP responses, browser errors or warnings recorded.'
+ $('viewLabel').textContent=r?.viewport||'desktop'
+}
+function graph11(){
+ $('nodes11').replaceChildren()
+ draft10.forEach((s,i)=>{
+ const node=document.createElement('button')
+ node.textContent=(i+1)+'  '+s.action+'  '+(s.selector||'…')
+ node.draggable=true
+ node.onclick=()=>$('rows10').children[i].querySelector('input').focus()
+ node.ondragstart=e=>{drag10=i;e.dataTransfer.setData('text/plain',String(i))}
+ node.ondragover=e=>e.preventDefault()
+ node.ondrop=e=>{e.preventDefault();if(drag10>=0){draft10.splice(i,0,draft10.splice(drag10,1)[0]);drag10=-1;rows10()}}
+ node.ondragend=()=>drag10=-1
+ $('nodes11').append(node)
+ })
+}
+$('rows10').addEventListener('input',graph11)
+async function record11(action,index){
+ if(action==='start'){
+ if(!confirm('Open this trusted local app in a fresh Edge session? Clicks and fills act immediately. Use disposable data only.'))return
+ recordProject=project();recStep=[]
+ $('record11').showModal()
+ $('recordMode').value='click'
+ }
+ $('recMessage').textContent='Updating page…'
+ $('recTargets').replaceChildren();$('recLoad').disabled=true
+ try{
+ const r=await api('record/'+recordProject,{action,index,viewport:$('viewport').value,value:$('recValue').value})
+ $('recImage').src='data:image/jpeg;base64,'+r.image
+ $('recImage').style.aspectRatio=r.size.width+'/'+r.size.height
+ $('recTargets').innerHTML=r.controls.map((c,i)=>`<button aria-label="Control ${i+1}" data-index="${i}" style="left:${100*c.x/r.size.width}%;top:${100*c.y/r.size.height}%;width:${100*c.w/r.size.width}%;height:${100*c.h/r.size.height}%"></button>`).join('')
+ recStep=r.steps
+ $('recMessage').textContent=recStep.length+' / 20 steps · '+r.controls.length+' visible controls'
+ $('recList').textContent=recStep.map((s,i)=>[i+1,s.action,s.selector,s.value].join(' ')).join('\n')
+ $('recLoad').disabled=!recStep.some(s=>['visible','text'].includes(s.action))
+ }catch(e){$('recMessage').textContent=e.message;$('recLoad').disabled=!recStep.length}
+}
+$('start11').onclick=()=>record11('start')
+$('recTargets').onclick=e=>{if(e.target.dataset.index!==undefined)record11($('recordMode').value,+e.target.dataset.index)}
+$('recReload').onclick=()=>record11('refresh')
+$('recCancel').onclick=()=>$('record11').close()
+$('record11').onclose=()=>{api('record/'+recordProject,{action:'close'}).catch(()=>{});$('recImage').removeAttribute('src');$('recValue').value=''}
+$('recLoad').onclick=()=>{
+ $('record11').close()
+ draft10=recStep;rows10();$('flow10').showModal()
+}
+$('viewport').onchange=()=>{render(null);$('hint').textContent='Viewport changed. Review before running.'}
+$('datasets11').onclick=()=>task(async()=>{
+ const rows=await api('data11/'+project())
+ $('values11').value=JSON.stringify(rows.length?rows:project()===1?[{qty:'1'},{qty:'2'},{qty:'5'}]:[{item:'Notebook'},{item:'Pen'}],null,2)
+ $('variant11').textContent=''
+ $('title11').value=project()===1?'Add {{qty}} notebooks, apply SAVE10 and checkout':$('req').value
+ $('variantSteps').hidden=project()===1
+ $('variantSteps').value=$('steps').value
+ $('example11').showModal()
+})
+async function variants11(save){
+ try{
+ const rows=JSON.parse($('values11').value)
+ const spec={project:project(),browser:$('browser').value,build:$('build').value,viewport:$('viewport').value,title:$('title11').value,steps:[]}
+ if(project()!==1)spec.steps=$('variantSteps').value.trim().split('\n').map(line=>{
+ const [action,selector,value='',fallback='']=line.split('|').map(x=>x.trim())
+ return {action,selector,value,fallback}
+ })
+ await api('data11/'+project(),{rows})
+ const list=await api('variants?save='+save,spec)
+ $('variant11').textContent=(save?'Saved to test suites':'Examples saved · Preview')+'\n'+list.map(t=>t.name+' · '+t.steps+' steps').join('\n')
+ if(save){notify10('Saved '+list.length+' test variants');await poll()}
+ }catch(e){$('variant11').textContent=e.message}
+}
+$('preview11').onclick=()=>variants11(false)
+$('save11').onclick=()=>variants11(true)
+$('exit11').onclick=()=>$('example11').close()
+if(sessionStorage.token)openStudio()
+const percent=n=>(100*n).toFixed(1)+'%'
+function toggleLab(show){
+ $('tools10').hidden=true;$('apiTab').setAttribute('aria-pressed',false);$('agentTab').setAttribute('aria-pressed',false)
+ $('overview').hidden=true;$('overviewTab').setAttribute('aria-pressed',false)
+ $('repoPanel').hidden=true;$('repoTab').setAttribute('aria-pressed',false)
+ $('reviewPanel').hidden=true;$('reviewTab').setAttribute('aria-pressed',false)
+ $('studio').hidden=show
+ $('lab').hidden=!show
+ $('studioTab').setAttribute('aria-pressed',!show)
+ $('labTab').setAttribute('aria-pressed',show)
+}
+$('studioTab').onclick=()=>toggleLab(false)
+$('labTab').onclick=async()=>{
+ toggleLab(true)
+ try{
+ const d=await api('benchmark')
+ $('sample').textContent=d.rows.toLocaleString()+' modules · '+d.positive+' defective · '+d.groups.toLocaleString()+' unique metric profiles'
+ const [rf,xg]=d.models
+ $('takeaway').textContent='XGBoost found '+(xg.matrix[1][1]-rf.matrix[1][1])+' more defects and flagged '+(xg.matrix[0][1]-rf.matrix[0][1])+' more clean modules than Random Forest.'
+ $('cards').innerHTML=d.models.map(m=>{
+ const [[tn,fp],[fn,tp]]=m.matrix
+ return `<section><div class="row"><h2>${esc(m.name)}</h2><span class="spacer"></span><span class="badge">${tp} of ${d.positive} detected</span></div>
+ ${[['Precision',m.precision],['Recall',m.recall],['F1',m.f1],['ROC-AUC',m.auc],['Average precision',m.ap]].map(([label,v])=>`<div class="metric"><span>${label}</span><div><div style="width:${percent(v)}"></div></div><b>${v.toFixed(3)}</b></div>`).join('')}
+ <table><caption>Confusion matrix</caption><thead><tr><th>Actual ↓</th><th>Predicted clean</th><th>Predicted defect</th></tr></thead>
+ <tbody><tr><th>Clean</th><td class="pass">${tn}</td><td class="fail">${fp}</td></tr><tr><th>Defect</th><td class="fail">${fn}</td><td class="pass">${tp}</td></tr></tbody></table></section>`
+ }).join('')
+ $('metrics').onclick=()=>downloadFile('kc1-evaluation.json',JSON.stringify(d,null,2))
+ }catch(e){$('sample').textContent=e.message}
+}
+$('teamExport').onclick=()=>{
+ if(!report)return
+ const title=prompt('Choose a non-sensitive title for the team. Only the title, outcome, browser, viewport, time in ms and step count will be exported.','Run '+report.id)
+ if(!title?.trim())return
+ const {status,browser,viewport,duration,steps}=report
+ downloadFile('team-run-'+report.id+'.json',JSON.stringify({title:title.trim().slice(0,100),status,browser,viewport:viewport||'desktop',duration,steps:steps.length},null,2))
+}
+function downloadFile(name,content){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}))
+ a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('bug').onclick=()=>{
+ const failed=report.steps.find(s=>s.status==='Failed')
+ const lines=report.steps.filter(s=>s.status!=='Skipped').map((s,i)=>
+ (i+1)+'. '+s.action+' '+s.selector+(s.action==='fill'?' [input omitted]':s.value?' → '+s.value:'')+(s.recovered?' (used '+s.recovered+')':''))
+ $('bodyText').value=['# '+report.title,'','Run #'+report.id+' · '+report.created+' UTC · '+report.browser+' · '+report.build,
+ '','## Reproduction',...lines,'','## Expected',failed.value||failed.action+' succeeds on '+failed.selector,'',
+ '## Observed',failed.actual||'No visible result','','## Investigation',report.category,report.diagnosis,'',
+ 'Screenshot available in the local TestForge run.'].join('\n')
+ $('repo').value='';$('link').hidden=true;$('link').removeAttribute('href')
+ $('copy').textContent='Copy text'
+ $('issue').showModal()
+}
+$('repo').oninput=()=>{
+ const repo=$('repo').value.trim()
+ $('link').hidden=!/^[a-z0-9-]+\/[a-z0-9_][a-z0-9_.-]*$/i.test(repo)
+ if(!$('link').hidden)$('link').href='https://github.com/'+repo+'/issues/new'
+}
+$('closeIssue').onclick=()=>$('issue').close()
+$('markdown').onclick=()=>downloadFile('testforge-'+report.id+'.md',$('bodyText').value)
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('bodyText').value);$('copy').textContent='Copied'}catch{$('bodyText').select();$('copy').textContent='Press Ctrl+C'}
+}
+$('generate').onclick=()=>task(async()=>{
+ $('hint').textContent='Drafting on this computer…'
+ const r=await api('local-draft',{prompt:$('req').value,model:'local'})
+ $('steps').value=r.steps.map(s=>[s.action,s.selector,s.value].join(' | ')).join('\n')
+ await plan()
+ $('hint').textContent='Local Qwen draft · Check selectors and values before running.'
+})
+
+// Compare saved evidence without replaying either workflow.
+{
+ const modal=$('compare12'), left=$('left12'), right=$('right12'), summary=$('summary12'), body=$('diff12')
+ let generation=0
+ const tone=status=>status==='Passed'?'pass':status==='Failed'?'fail':''
+ function stepView(s){
+   if(!s)return '<div>Step absent</div>'
+   return '<div><b class="'+tone(s.status)+'">'+esc(s.status||'Unexecuted')+'</b> · '+esc(s.action)+' '+esc(s.selector)+
+     (s.value?'<br>'+(s.action==='text'?'Expected ':'Value ')+esc(s.value):'')+
+     (s.actual?'<br>Observed '+esc(s.actual):'')+(s.recovered?'<br>Recovered via '+esc(s.recovered):'')+'</div>'
+ }
+ function card(r){
+   return '<div><b class="'+tone(r.status)+'">#'+Number(r.id)+' · '+esc(r.status)+'</b> · '+Number(r.duration)+' ms<br>'+
+   esc([r.build,r.browser,r.viewport].join(' · '))+'<br>'+esc(r.created)+' UTC'+
+   (r.image?'<img alt="Final screenshot for run '+Number(r.id)+'" src="data:image/jpeg;base64,'+String(r.image).replace(/[^A-Za-z0-9+/=]/g,'')+'">':'')+'</div>'
+ }
+ function compare(a,b){
+   const counts={Regressed:0,Recovered:0,'Test changed':0,'Evidence changed':0,Unchanged:0}
+   const key=s=>s&&JSON.stringify([s.action,s.selector,s.value,s.fallback||''])
+   const rows=Array.from({length:Math.max(a.steps.length,b.steps.length)},(_,i)=>{
+     const x=a.steps[i],y=b.steps[i]
+     const label=key(x)!==key(y)?'Test changed':
+       x.status==='Passed'&&y.status==='Failed'?'Regressed':
+       x.status==='Failed'&&y.status==='Passed'?'Recovered':
+       x.status!==y.status||x.actual!==y.actual||x.recovered!==y.recovered?'Evidence changed':'Unchanged'
+     counts[label]++
+     return '<article class="'+(label==='Unchanged'?'same12':'')+'"><b class="'+(label==='Regressed'?'fail':label==='Recovered'?'pass':'')+'">Step '+(i+1)+' · '+label+'</b><div class="pair12">'+stepView(x)+stepView(y)+'</div></article>'
+   })
+   const delta=b.duration-a.duration
+   summary.textContent=Object.entries(counts).filter(([,n])=>n).map(([k,n])=>n+' '+k.toLowerCase()).join(' · ')+' · '+(delta>0?'+':'')+delta+' ms total'+(a.title!==b.title?' · Different test titles':'')
+   body.innerHTML='<div class="pair12">'+card(a)+card(b)+'</div><small>Steps are matched by position. Changed instructions are marked separately.</small>'+rows.join('')
+ }
+ async function update(){
+   const token=++generation
+   body.replaceChildren()
+   if(left.value===right.value){summary.textContent='Choose two different runs.';return}
+   summary.textContent='Loading saved evidence…'
+   try{
+     const runs=await Promise.all([left,right].map(s=>api('result/'+s.value)))
+     if(token===generation)compare(...runs)
+   }catch(e){if(token===generation)summary.textContent=e.message}
+ }
+ $('open12').onclick=()=>{
+   const buttons=[...$('history').querySelectorAll('button[data-id]')]
+   const visible=buttons.filter(b=>!b.hidden&&b.getClientRects().length)
+   const choices=visible.length>=2?visible:buttons
+   for(const field of [left,right])field.replaceChildren(...choices.map(b=>new Option(b.innerText.replace(/\s+/g,' '),b.dataset.id)))
+   left.selectedIndex=1
+   modal.classList.remove('hideSame12')
+   $('changes12').setAttribute('aria-pressed','false')
+   modal.showModal()
+   update()
+ }
+ left.onchange=right.onchange=update
+ $('swap12').onclick=()=>{[left.value,right.value]=[right.value,left.value];update()}
+ $('changes12').onclick=()=> $('changes12').setAttribute('aria-pressed',String(modal.classList.toggle('hideSame12')))
+ $('close12').onclick=()=>modal.close()
+ modal.onclose=()=>{generation++;body.replaceChildren()}
+}
+</script></html>
+

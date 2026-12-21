@@ -1,6 +1,18 @@
 # TestForge AI
 
-**Vikash Anand** · Windows test studio and invite-only team workspace · 2.0 beta
+**Vikash Anand** · Public browser demo, Windows test studio and private team workspace · 2.0 beta
+
+[**Open TestForge AI in your browser →**](https://testforge-team-staging.up.railway.app)
+
+## Try it without signing in
+
+1. Click **Run checks** to test the sample checkout. With two notebooks and SAVE10, the original build charges ₹500 instead of ₹450.
+2. Click **Run fixed build** to see all three checks pass.
+3. Under **My results**, open Team summary JSON files exported from the desktop app. Public results stay in the current tab and clear on refresh.
+
+Anyone can use the public studio. **Team sign in** is for invited members who share results in the private workspace.
+
+## Test your own app
 
 Run tests against a trusted local app in Edge, Chrome or Firefox. Record actions, compare runs, schedule suites and inspect failures. The desktop app stores account workspaces locally and supports optional Qwen drafts.
 
@@ -28,5 +40,4 @@ Only Stripe test keys are accepted. STRIPE_TEST_KEY and STRIPE_PRICE are optiona
 
 Run the commands with the desktop virtual environment. Cloud tests use a temporary in-memory database. Desktop tests create temporary accounts. GitHub Actions runs Windows checks. Railway source updates are separate from Git pushes.
 
-This beta is for invited testers. Browser jobs stay on the local computer. Commercial launch still requires payment validation, operational recovery testing, privacy and licensing review, and production security review.
-
+The public demo runs in your browser. Playwright jobs for your own apps run on the local computer. Commercial launch still requires payment validation, operational recovery testing, privacy and licensing review, and production security review.

@@ -1,14 +1,18 @@
 # TestForge AI
 
-**Vikash Anand** · Public browser demo, Windows test studio and private team workspace · 2.0 beta
+**Vikash Anand** · Browser-based HTML lab, Windows test studio and private team workspace · 2.0 beta
 
 [**Open TestForge AI in your browser →**](https://testforge-team-staging.up.railway.app)
 
 ## Try it without signing in
 
-1. Click **Run checks** to test the sample checkout. With two notebooks and SAVE10, the original build charges ₹500 instead of ₹450.
-2. Click **Run fixed build** to see all three checks pass.
-3. Under **My results**, open Team summary JSON files exported from the desktop app. Public results stay in the current tab and clear on refresh.
+1. In **HTML lab**, open the failing login example. Expand a failed check to see the markup and a suggested fix. Use **Go to line** when an exact match is available.
+2. Click **Load fixed sample** to compare the pass rate, or edit the code and click **Run checks**. Product and blog examples are also available.
+3. Paste your own HTML or drop a file up to 200 KB into the editor. Add optional checks, one per line, such as `Button says Sign in`, `Input named email`, `Title contains Store` or `Page contains Checkout`.
+4. Download JSON results or visit **My results** for session history and desktop summaries. Check exported files for sensitive markup before sharing. Refreshing clears the session.
+5. Try **Checkout** for a separate pricing regression demo.
+
+The lab uses deterministic checks for static markup, including form labels, heading order, duplicate IDs, image alternatives and fragment targets. HTML stays in the tab. The lab does not execute page scripts, check external URLs or certify accessibility compliance.
 
 Anyone can use the public studio. **Team sign in** is for invited members who share results in the private workspace.
 
